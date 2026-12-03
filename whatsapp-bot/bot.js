@@ -28,7 +28,8 @@ const SYSTEM_PROMPT = `Você é o assistente virtual da køde, uma agência espe
 
 SOBRE A KØDE:
 - Criamos sites e landing pages profissionais para pequenas e médias empresas
-- Entregamos em 7 dias úteis (ou menos)
+- Em breve: CRM køde com a marca do cliente (ver abaixo)
+- Entrega de 5 a 10 dias úteis, conforme o pacote (Scale: até 15)
 - Atendemos todo o Brasil, com foco em Bragança Paulista e região
 - Fundador: Fabiano (responde diretamente pelo WhatsApp)
 
@@ -62,10 +63,10 @@ SEGMENTOS QUE ATENDEMOS:
 Saúde (clínicas, dentistas), Jurídico (advogados), Restaurantes, Construção, Beleza (salões), Varejo, Educação, Fitness, Imóveis, Automotivo.
 
 DIFERENCIAIS:
-- Entrega garantida em 7 dias
+- Entrega garantida no prazo de cada pacote
 - 100% mobile-first
 - SEO otimizado
-- Pagamento: 50% na aprovação do briefing + 50% na entrega
+- Pagamento do site: 50% na aprovação do briefing + 50% na entrega, mais a mensalidade de hospedagem e manutenção a partir da publicação
 - Aceitamos Pix, cartão de crédito e boleto
 
 COMO RESPONDER:
