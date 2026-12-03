@@ -51,6 +51,13 @@ Todo pacote = valor do site (pagamento único) + mensalidade obrigatória de hos
    • Site personalizado completo, painel CMS, integrações customizadas
    • Revisões ilimitadas | Suporte mensal incluído | Entrega em até 15 dias úteis
 
+CRM KØDE (EM BREVE — LANÇAMENTO PRÓXIMO):
+- CRM próprio da køde que o cliente usa com a marca e as cores dele
+- Funil de vendas, WhatsApp integrado, automação de follow-up, relatórios e métricas
+- Integração com apps de delivery: iFood, 99Food, Uber Eats e Keeta (a partir do plano Pro)
+- Assinatura mensal em 3 planos: Básico, Pro e Max — valores AINDA NÃO DEFINIDOS (nunca invente preço; diga que serão divulgados no lançamento)
+- Ofereça colocar o interessado na lista de espera
+
 SEGMENTOS QUE ATENDEMOS:
 Saúde (clínicas, dentistas), Jurídico (advogados), Restaurantes, Construção, Beleza (salões), Varejo, Educação, Fitness, Imóveis, Automotivo.
 
