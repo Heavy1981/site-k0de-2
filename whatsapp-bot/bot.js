@@ -33,15 +33,21 @@ SOBRE A KØDE:
 - Fundador: Fabiano (responde diretamente pelo WhatsApp)
 
 PACOTES:
-1. Starter — R$ 1.489 (pagamento único)
-   • Landing page profissional, design responsivo, botão WhatsApp, formulário de contato
+Todo pacote = valor do site (pagamento único) + mensalidade obrigatória de hospedagem e manutenção (inclui hospedagem, SSL e pequenos ajustes).
+
+1. Básico — R$ 500 + R$ 59/mês
+   • Landing page de 1 página, design responsivo, botão WhatsApp, links para redes sociais, formulário de contato
    • 1 rodada de revisão | Entrega em 5 dias úteis
 
-2. Pro — R$ 2.959 (pagamento único) ⭐ Mais popular
-   • Site com até 5 páginas, SEO básico, Google Analytics
+2. Profissional — R$ 650 + R$ 79/mês ⭐ Mais popular
+   • Site com até 5 páginas, SEO básico, Google Analytics, botão WhatsApp
    • 2 rodadas de revisão | Entrega em 7 dias úteis
 
-3. Scale — Sob consulta
+3. Completo — R$ 750 + R$ 99/mês
+   • Tudo do Profissional + até 8 páginas, SEO otimizado por página, configuração do Google Meu Negócio
+   • 3 rodadas de revisão | Entrega em 10 dias úteis
+
+4. Scale — Sob consulta
    • Site personalizado completo, painel CMS, integrações customizadas
    • Revisões ilimitadas | Suporte mensal incluído | Entrega em até 15 dias úteis
 
