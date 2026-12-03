@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>køde — conceito v2 (partículas)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Chakra+Petch:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* cores da marca køde (mesmas do site atual) */
+  --ink:#020408; --navy:#060d14; --navy-2:#0a1628; --navy-3:#0f2040;
+  --blue:#4B7BFF; --blue-hi:#8FAEFF;
+  --steel:#8899aa; --steel-hi:#b8c8d8; --bone:#f0f4f8;
+  --line:rgba(184,200,216,.12); --line-2:rgba(184,200,216,.22);
+  --display:'Archivo',system-ui,sans-serif;
+  --tech:'Chakra Petch',system-ui,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--bone);scroll-behavior:smooth;scrollbar-color:var(--navy-3) var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--display);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--blue-hi);outline-offset:3px;border-radius:4px}
+.tech{font-family:var(--tech);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;line-height:1.4}
+.num{font-variant-numeric:tabular-nums}
+
+/* ───── mundo fixo: cena WebGL + névoa nos cantos + grão ───── */
+#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:-3;background:var(--ink)}
+.haze{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(55% 45% at 0% 0%,rgba(75,123,255,.22),transparent 70%),
+    radial-gradient(50% 50% at 100% 0%,rgba(15,32,64,.9),transparent 70%),
+    radial-gradient(60% 50% at 100% 100%,rgba(75,123,255,.16),transparent 70%),
+    radial-gradient(45% 40% at 0% 100%,rgba(129,140,248,.10),transparent 70%)}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(2,4,8,.75))}
+#trail{position:fixed;inset:0;width:100vw;height:100vh;z-index:35;pointer-events:none;mix-blend-mode:screen}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+
+/* ───── navegação em cápsula com luz por baixo ───── */
+.logo{position:fixed;top:var(--pad);left:var(--pad);z-index:40;font-family:var(--display);font-variation-settings:'wdth' 125;font-weight:800;font-size:1.7rem;letter-spacing:-.04em;line-height:1;text-decoration:none;color:var(--bone)}
+.logo i{font-style:normal;color:var(--blue)}
+.pill{position:fixed;top:calc(var(--pad) - 8px);right:var(--pad);z-index:40;display:flex;align-items:center;gap:18px;height:48px;padding:0 26px;border-radius:999px;
+  background:rgba(6,13,20,.72);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill::after{content:"";position:absolute;left:18%;right:18%;bottom:-14px;height:22px;pointer-events:none;
+  background:radial-gradient(50% 60% at 50% 0%,rgba(75,123,255,.55),transparent 70%);filter:blur(2px)}
+.pill a{font-family:var(--tech);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;text-decoration:none;color:var(--steel-hi);transition:color .2s}
+.pill a:hover{color:#fff}
+.pill .sep{width:36px;height:1px;background:var(--steel)}
+.pill a.wa{color:#fff}
+
+/* ───── HERO ───── */
+.hero{position:relative;height:100svh;min-height:640px}
+.annos{position:absolute;inset:0;pointer-events:none}
+.anno{position:absolute;left:0;top:0;font-family:var(--tech);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--steel-hi);white-space:nowrap;opacity:0}
+.anno b{font-weight:600;color:var(--blue-hi);margin-right:8px}
+svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg.links line{stroke:rgba(184,200,216,.45);stroke-width:1}
+svg.links circle{fill:var(--ink);stroke:var(--blue-hi);stroke-width:1}
+.scroll-cue{position:absolute;left:50%;bottom:var(--pad);transform:translateX(-50%);color:var(--blue-hi);opacity:.85}
+.hero-copy{position:absolute;left:var(--pad);bottom:var(--pad);max-width:640px}
+h1{font-variation-settings:'wdth' 110;font-weight:700;font-size:clamp(2.4rem,5.2vw,4.6rem);line-height:.96;letter-spacing:-.04em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--blue-hi)}
+.hero-sub{margin-top:20px;max-width:44ch;color:var(--steel-hi);font-size:1.1rem}
+.hero-sub strong{color:#fff;font-weight:600}
+.ctas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-family:var(--tech);text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:.88rem;text-decoration:none;transition:transform .25s var(--ease-out),background-color .2s,border-color .2s,box-shadow .3s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px rgba(75,123,255,.7)}
+.btn-primary:hover{background:#5d89ff;transform:translateY(-1px);box-shadow:0 14px 38px -10px rgba(75,123,255,.85)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--bone);background:rgba(6,13,20,.5)}
+.btn-ghost:hover{border-color:var(--blue-hi)}
+.hero-side{position:absolute;right:var(--pad);bottom:var(--pad);text-align:right;display:flex;flex-direction:column;gap:10px;color:var(--steel)}
+.status{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end;color:var(--bone)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#28c840;box-shadow:0 0 0 3px rgba(40,200,64,.18)}
+
+/* ───── seções ───── */
+section{position:relative;padding:clamp(96px,13vw,170px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+h2{font-variation-settings:'wdth' 108;font-weight:700;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.lede{color:var(--steel-hi);max-width:52ch}
+.surface{background:rgba(6,13,20,.66);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* trabalho: lista "o que você procura" + telas 3D flutuando */
+.work{display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px;align-items:center;min-height:620px}
+.seek h2{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+.seek p.tech{margin-top:36px;color:#fff}
+.seek ul{list-style:none;margin-top:14px}
+.seek li a{display:block;padding:8px 0;font-family:var(--tech);text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;color:var(--blue-hi);text-decoration:none;transition:color .2s,transform .3s var(--ease-out)}
+.seek li a::before{content:"-> ";color:var(--steel)}
+.seek li a:hover,.seek li a.active{color:#fff;transform:translateX(6px)}
+.ask{position:relative;margin-top:22px;display:flex;align-items:center;height:48px;border:1px solid rgba(75,123,255,.45);border-radius:999px;padding:0 6px 0 20px;max-width:300px;background:rgba(6,13,20,.6)}
+.ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-family:var(--tech);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+.ask input::placeholder{color:var(--steel)}
+.ask:focus-within{border-color:var(--blue-hi)}
+.ask button{height:36px;width:36px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+.ask button svg{width:16px;height:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:relative;height:560px;perspective:1400px;transform-style:preserve-3d}
+.screen{position:absolute;left:50%;top:50%;width:min(620px,78%);aspect-ratio:16/10;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(143,174,255,.35);background:linear-gradient(160deg,var(--navy-3),var(--navy) 70%);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 60px -20px rgba(75,123,255,.45);
+  transition:transform 1s var(--ease-out),opacity .8s var(--ease-out),filter .8s;will-change:transform}
+.screen .inner{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(143,174,255,.04) 12px 13px)}
+.screen .inner span{color:var(--steel)}
+.screen .title{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.screen .title strong{font-family:var(--tech);font-weight:600;font-size:clamp(1.2rem,2.4vw,2rem);letter-spacing:.02em;text-transform:uppercase;color:#fff;line-height:1.1}
+.screen .title span{color:var(--blue-hi)}
+.screen[data-pos="0"]{transform:translate(-50%,-50%) translateZ(0) rotateY(-8deg) rotateX(4deg);opacity:1;z-index:3}
+.screen[data-pos="1"]{transform:translate(-2%,-62%) translateZ(-420px) rotateY(-28deg);opacity:.55;filter:blur(1.5px) saturate(.7);z-index:2}
+.screen[data-pos="2"]{transform:translate(-108%,-40%) translateZ(-520px) rotateY(24deg);opacity:.45;filter:blur(2px) saturate(.6);z-index:1}
+.work-sec{overflow-x:clip}
+.clients{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--steel)}
+
+/* pacotes */
+.ledger{padding:0 8px}
+.row{display:grid;grid-template-columns:210px minmax(0,1fr) 120px 190px;gap:32px;padding:32px 24px;border-bottom:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--tech);text-transform:uppercase;font-weight:600;font-size:1.5rem;letter-spacing:.03em;line-height:1}
+.row .for{margin-top:10px;color:var(--steel-hi);font-size:.95rem}
+.row ul{list-style:none;columns:2;column-gap:28px}
+.row li{break-inside:avoid;padding:3px 0 3px 18px;position:relative;font-size:.98rem}
+.row li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--blue)}
+.row .when{color:var(--steel)}
+.row .when strong{display:block;color:#fff;font-family:var(--display);font-size:1.15rem;font-weight:600;text-transform:none;letter-spacing:0}
+.price{text-align:right}
+.price .big{font-variation-settings:'wdth' 110;font-weight:700;font-size:2.1rem;letter-spacing:-.03em;line-height:1}
+.price .big small{font-size:.9rem;font-weight:500;color:var(--steel);margin-right:4px;letter-spacing:0}
+.price .mo{margin-top:8px;color:var(--steel)}
+.price a{margin-top:16px;display:inline-flex;color:var(--blue-hi);text-underline-offset:4px}
+.row.pick{border:1px solid rgba(75,123,255,.55);border-radius:16px;background:linear-gradient(90deg,rgba(75,123,255,.12),rgba(6,13,20,.4) 70%);box-shadow:0 0 50px -20px rgba(75,123,255,.6)}
+.tag{display:inline-block;margin-top:12px;padding:3px 10px;border:1px solid rgba(75,123,255,.6);border-radius:999px;color:var(--blue-hi)}
+.ledger-note{margin-top:22px;color:var(--steel)}
+
+/* processo */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:linear-gradient(90deg,var(--blue),var(--line-2) 60%)}
+.step{padding-right:28px;position:relative}
+.step .d{display:inline-block;background:var(--ink);padding-right:12px;color:var(--blue-hi);line-height:30px}
+.step h3{margin-top:18px;font-size:1.25rem;font-weight:600}
+.step p{margin-top:8px;color:var(--steel-hi);font-size:.98rem;max-width:30ch}
+
+/* depoimentos */
+.quotes{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+blockquote p{font-size:1.15rem;line-height:1.5;text-wrap:pretty}
+.quotes blockquote:first-child p{font-size:1.5rem;letter-spacing:-.01em}
+blockquote footer{margin-top:16px;color:var(--steel)}
+blockquote footer strong{color:#fff;font-weight:500}
+
+/* CRM */
+.crm-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.soon{display:inline-flex;align-items:center;gap:8px;color:var(--blue-hi);margin-bottom:22px}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.soon::before{animation:none}}
+.crm .lede{margin-top:18px}
+.apps{margin-top:22px;color:var(--steel)}
+.apps b{color:#fff;font-weight:500}
+.plans{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.plans div{padding:16px 18px}
+.plans div+div{border-left:1px solid var(--line)}
+.plans strong{display:block;font-family:var(--tech);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.plans span{color:var(--steel);font-size:.88rem}
+.panel{--accent:var(--blue);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 60px -30px rgba(75,123,255,.5)}
+.panel-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.panel-brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.panel-brand .dot{width:22px;height:22px;border-radius:6px;background:var(--accent);transition:background-color .4s var(--ease-out)}
+.swatches{display:flex;gap:8px;align-items:center}
+.swatches .tech{color:var(--steel);margin-right:4px;font-size:.7rem}
+.swatches button{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;background:var(--c);transition:transform .2s var(--ease-out)}
+.swatches button[aria-pressed="true"]{border-color:#fff}
+.swatches button:hover{transform:scale(1.12)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
+.col h4{font-family:var(--tech);text-transform:uppercase;letter-spacing:.06em;font-weight:500;font-size:.7rem;color:var(--steel);display:flex;justify-content:space-between;padding:0 2px 10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;background:rgba(10,22,40,.8)}
+.card strong{display:block;font-size:.88rem;font-weight:500}
+.card span{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--tech);font-size:.7rem;letter-spacing:.04em;color:var(--steel)}
+.card em{font-style:normal;color:var(--accent);transition:color .4s}
+.col.done .card{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:64px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:1.1rem;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--tech);color:var(--blue-hi);transition:transform .3s var(--ease-out)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--steel-hi);max-width:62ch}
+
+.final h2{font-size:clamp(2.6rem,7vw,6rem);max-width:14ch}
+.final .ctas{margin-top:40px}
+footer.site{padding:28px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--steel);background:rgba(2,4,8,.7)}
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .sec-head,.crm-grid,.faq,.work{grid-template-columns:1fr;gap:24px}
+  .stage{height:380px}
+  .row{grid-template-columns:1fr auto;gap:14px 20px;padding:26px 16px}
+  .row ul{grid-column:1/-1;columns:1}
+  .row .price{grid-row:1;grid-column:2}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:40px}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .pill{gap:12px;padding:0 16px;height:42px}
+  .pill .hide-m{display:none}
+  .annos,svg.links,.hero-side{display:none}
+  .scroll-cue{display:none}
+  .timeline{grid-template-columns:1fr}
+  .timeline::before{display:none}
+  .stage{height:280px}
+  .screen{width:90%}
+  .screen[data-pos="2"]{display:none}
+  .board{grid-template-columns:1fr 1fr}
+  .board .col:last-child{display:none}
+  .plans{grid-template-columns:1fr}
+  .plans div+div{border-left:0;border-top:1px solid var(--line)}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="haze" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<a class="logo" href="#topo" aria-label="køde — início">k<i>ø</i>de</a>
+<nav class="pill" aria-label="Principal">
+  <a class="hide-m" href="#trabalho">Trabalho</a><span class="sep hide-m"></span>
+  <a href="#pacotes">Pacotes</a><span class="sep"></span>
+  <a class="hide-m" href="#crm">CRM</a><span class="sep hide-m"></span>
+  <a class="wa" href="https://wa.me/5511945920335?text=Ol%C3%A1%2C%20quero%20meu%20site!" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="hero" id="topo">
+  <svg class="links" aria-hidden="true"></svg>
+  <div class="annos" aria-hidden="true"></div>
+  <span class="scroll-cue tech" aria-hidden="true">Role para descer</span>
+  <div class="hero-copy">
+    <h1>Sites que trabalham enquanto <em>você atende.</em></h1>
+    <p class="hero-sub">Site profissional no ar <strong>a partir de 5 dias úteis</strong>, com hospedagem e manutenção cuidadas por nós. A partir de <strong>R$ 500</strong>.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://wa.me/5511945920335?text=Ol%C3%A1%2C%20quero%20meu%20site!" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Pedir orçamento
+      </a>
+      <a class="btn btn-ghost" href="#pacotes">Ver pacotes</a>
+    </div>
+  </div>
+  <div class="hero-side tech">
+    <span class="status">Agenda aberta — dezembro</span>
+    <span>Bragança Paulista — SP · 22°57′S 46°32′W</span>
+  </div>
+</header>
+
+<main>
+<section id="trabalho" class="work-sec">
+  <div class="wrap work">
+    <div class="seek rv">
+      <h2>Negócios de verdade, no ar com a køde.</h2>
+      <p class="tech">O que você procura?</p>
+      <ul id="seek">
+        <li><a href="https://wa.me/5511945920335?text=Quero%20um%20site%20para%20minha%20cl%C3%ADnica" data-i="0" target="_blank" rel="noopener">Site para clínica</a></li>
+        <li><a href="https://wa.me/5511945920335?text=Quero%20um%20site%20para%20meu%20sal%C3%A3o" data-i="1" target="_blank" rel="noopener">Site para salão</a></li>
+        <li><a href="https://wa.me/5511945920335?text=Quero%20um%20site%20para%20meu%20restaurante" data-i="2" target="_blank" rel="noopener">Site para restaurante</a></li>
+        <li><a href="https://wa.me/5511945920335?text=Quero%20uma%20landing%20page" target="_blank" rel="noopener">Página de promoção</a></li>
+        <li><a href="#crm">CRM com a sua marca</a></li>
+      </ul>
+      <form class="ask" id="ask">
+        <label for="askq" class="sr">Pergunte pelo WhatsApp</label>
+        <input id="askq" name="q" placeholder="Pergunte qualquer coisa..." autocomplete="off">
+        <button type="submit" aria-label="Enviar pergunta pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+    <div class="stage rv" id="stage">
+      <figure class="screen" data-pos="0"><div class="inner"><span class="tech">[ print real do site ]<br>aguardando arquivo</span></div><figcaption class="title"><strong>Clínica Boa Saúde</strong><span class="tech">Saúde ↗</span></figcaption></figure>
+      <figure class="screen" data-pos="1"><div class="inner"><span class="tech">[ print real ]</span></div><figcaption class="title"><strong>Studio Hair</strong><span class="tech">Beleza ↗</span></figcaption></figure>
+      <figure class="screen" data-pos="2"><div class="inner"><span class="tech">[ print real ]</span></div><figcaption class="title"><strong>Restaurante Sabor</strong><span class="tech">Alimentação ↗</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap"><p class="clients tech rv"><span>Adv. Mendes</span><span>Noctem</span><span>Fotostix</span><span>Construtora Líder</span><span>Academia Fit</span><span>Escola Nova</span><span>Imobiliária Prime</span></p></div>
+</section>
+
+<section id="pacotes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Quatro pacotes. Preço fechado.</h2>
+      <p class="lede">Você paga a criação uma vez e uma mensalidade que cobre hospedagem, certificado de segurança e ajustes do dia a dia. Sem contrato longo.</p>
+    </div>
+    <div class="ledger surface">
+      <article class="row rv">
+        <div><h3>Básico</h3><p class="for">Uma página para aparecer bem e receber contato.</p></div>
+        <ul><li>Página única</li><li>Funciona no celular</li><li>Botão de WhatsApp</li><li>Links do Instagram</li><li>Formulário de contato</li><li>1 rodada de ajustes</li></ul>
+        <p class="when tech"><strong class="num">5 dias</strong>úteis</p>
+        <div class="price"><p class="big num"><small>R$</small>500</p><p class="mo tech num">+ R$ 59/mês</p><a class="tech" href="https://wa.me/5511945920335?text=Quero%20o%20pacote%20B%C3%A1sico" target="_blank" rel="noopener">Quero este -></a></div>
+      </article>
+      <article class="row pick rv">
+        <div><h3>Profissional</h3><p class="for">Site completo, pronto para ser achado no Google.</p><span class="tag tech">O mais escolhido</span></div>
+        <ul><li>Até 5 páginas</li><li>Funciona no celular</li><li>Configurado para o Google</li><li>Relatório de visitas</li><li>Botão de WhatsApp</li><li>2 rodadas de ajustes</li></ul>
+        <p class="when tech"><strong class="num">7 dias</strong>úteis</p>
+        <div class="price"><p class="big num"><small>R$</small>650</p><p class="mo tech num">+ R$ 79/mês</p><a class="tech" href="https://wa.me/5511945920335?text=Quero%20o%20pacote%20Profissional" target="_blank" rel="noopener">Quero este -></a></div>
+      </article>
+      <article class="row rv">
+        <div><h3>Completo</h3><p class="for">Mais páginas e presença forte nas buscas da região.</p></div>
+        <ul><li>Tudo do Profissional</li><li>Até 8 páginas</li><li>Google ajustado por página</li><li>Perfil no Google Maps</li><li>3 rodadas de ajustes</li></ul>
+        <p class="when tech"><strong class="num">10 dias</strong>úteis</p>
+        <div class="price"><p class="big num"><small>R$</small>750</p><p class="mo tech num">+ R$ 99/mês</p><a class="tech" href="https://wa.me/5511945920335?text=Quero%20o%20pacote%20Completo" target="_blank" rel="noopener">Quero este -></a></div>
+      </article>
+      <article class="row rv">
+        <div><h3>Scale</h3><p class="for">Projeto sob medida, com painel para editar e suporte contínuo.</p></div>
+        <ul><li>Site personalizado</li><li>Painel de edição</li><li>Integrações sob medida</li><li>Suporte mensal</li><li>Ajustes até aprovar</li><li>Treinamento da equipe</li></ul>
+        <p class="when tech"><strong class="num">até 15</strong>dias úteis</p>
+        <div class="price"><p class="big" style="font-size:1.5rem">Sob consulta</p><p class="mo tech">projeto personalizado</p><a class="tech" href="https://wa.me/5511945920335?text=Quero%20um%20projeto%20Scale" target="_blank" rel="noopener">Conversar -></a></div>
+      </article>
+    </div>
+    <p class="ledger-note tech rv">Pagamento: 50% para começar, 50% na entrega · Pix, cartão ou boleto</p>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Do primeiro “oi” ao site no ar.</h2>
+      <p class="lede">Sem reunião longa. Você responde algumas perguntas e aprova o visual antes de qualquer coisa ir para o ar.</p>
+    </div>
+    <div class="timeline rv">
+      <div class="step"><span class="d tech num">Dia 0</span><h3>Conversa</h3><p>Você conta sobre o negócio pelo WhatsApp ou por um formulário curto.</p></div>
+      <div class="step"><span class="d tech num">Dia 1–2</span><h3>Visual</h3><p>Mostramos a cara do site. Você aprova ou pede mudanças.</p></div>
+      <div class="step"><span class="d tech num">Dia 3–4</span><h3>Construção</h3><p>Textos, fotos, WhatsApp e Google no lugar. Testado no celular.</p></div>
+      <div class="step"><span class="d tech num">Dia 5+</span><h3>No ar</h3><p>Publicado no seu endereço. A partir daí, a manutenção é com a gente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="wrap quotes">
+    <blockquote class="rv"><p>“Em menos de 2 semanas já recebi 3 novos pacientes pelo Google. Entregaram tudo no prazo.”</p><footer class="tech"><strong>Dr. João Silva</strong> — Clínica Sorrir</footer></blockquote>
+    <blockquote class="rv"><p>“Precisava de uma página rápida para uma promoção. Ficou pronta em 5 dias e ótima no celular.”</p><footer class="tech"><strong>Ana Ferreira</strong> — Studio Hair</footer></blockquote>
+    <blockquote class="rv"><p>“Um site que passa credibilidade. Recebi elogios de clientes e colegas.”</p><footer class="tech"><strong>Ricardo Mendes</strong> — Adv. Mendes</footer></blockquote>
+  </div>
+</section>
+
+<section id="crm" class="crm">
+  <div class="wrap crm-grid">
+    <div class="rv">
+      <p class="soon tech">Em breve — lista de espera aberta</p>
+      <h2>Um CRM com a sua marca.</h2>
+      <p class="lede">O CRM é da køde, mas quem aparece é você: seu logo, suas cores. Conversas do WhatsApp, funil de vendas e pedidos dos apps de delivery num lugar só.</p>
+      <p class="apps tech">Integra com <b>iFood</b> · <b>99Food</b> · <b>Uber Eats</b> · <b>Keeta</b> — a partir do Pro</p>
+      <div class="plans surface">
+        <div><strong>Básico</strong><span>Funil + WhatsApp</span></div>
+        <div><strong>Pro</strong><span>+ apps de delivery</span></div>
+        <div><strong>Max</strong><span>+ relatórios e equipe</span></div>
+      </div>
+      <div class="ctas"><a class="btn btn-ghost" href="https://wa.me/5511945920335?text=Quero%20entrar%20na%20lista%20de%20espera%20do%20CRM%20k%C3%B8de" target="_blank" rel="noopener">Entrar na lista de espera</a></div>
+    </div>
+    <div class="panel surface rv" id="panel">
+      <div class="panel-top">
+        <span class="panel-brand"><span class="dot"></span><span id="pname">Sua Marca</span></span>
+        <div class="swatches" role="group" aria-label="Testar cor da marca">
+          <span class="tech">Sua cor</span>
+          <button style="--c:#4B7BFF" data-c="#4B7BFF" data-n="Sua Marca" aria-pressed="true" aria-label="Azul"></button>
+          <button style="--c:#F2A65A" data-c="#F2A65A" data-n="Pizzaria Forno" aria-pressed="false" aria-label="Laranja"></button>
+          <button style="--c:#28c840" data-c="#28c840" data-n="Clínica Viva" aria-pressed="false" aria-label="Verde"></button>
+          <button style="--c:#E58FB1" data-c="#E58FB1" data-n="Studio Rosa" aria-pressed="false" aria-label="Rosa"></button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="col"><h4>Novos <span class="num">4</span></h4>
+          <div class="card"><strong>Marina C.</strong><span><em>WhatsApp</em><i class="num">09:12</i></span></div>
+          <div class="card"><strong>Pedido #2231</strong><span><em>iFood</em><i class="num">09:40</i></span></div>
+          <div class="card"><strong>Paulo R.</strong><span><em>Site</em><i class="num">10:03</i></span></div>
+        </div>
+        <div class="col"><h4>Em conversa <span class="num">2</span></h4>
+          <div class="card"><strong>Júlia M.</strong><span><em>Instagram</em><i>retornar 14h</i></span></div>
+          <div class="card"><strong>Pedido #2219</strong><span><em>Keeta</em><i>a caminho</i></span></div>
+        </div>
+        <div class="col done"><h4>Fechados <span class="num">7</span></h4>
+          <div class="card"><strong>Carlos A.</strong><span><em>WhatsApp</em><i class="num">R$ 180</i></span></div>
+          <div class="card"><strong>Pedido #2207</strong><span><em>Uber Eats</em><i class="num">R$ 64</i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap faq">
+    <h2 class="rv">Perguntas que sempre chegam.</h2>
+    <div class="rv">
+      <details><summary>Preciso ter domínio e hospedagem?</summary><p>Não. A hospedagem, o certificado de segurança e a manutenção estão na mensalidade, e ajudamos você a registrar o endereço do site.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>Básico: 5 dias úteis. Profissional: 7. Completo: 10. Scale: até 15. A contagem começa quando você aprova as informações do negócio.</p></details>
+      <details><summary>O que a mensalidade cobre?</summary><p>R$ 59, R$ 79 ou R$ 99 por mês, conforme o pacote: o site no ar, seguro, com trocas de texto, imagem e pequenos ajustes inclusas.</p></details>
+      <details><summary>Quando o CRM será lançado?</summary><p>Estamos na reta final. Entre na lista de espera pelo WhatsApp e você recebe o aviso antes de todo mundo, junto com os valores dos planos.</p></details>
+      <details><summary>Atendem fora de Bragança Paulista?</summary><p>Sim. Somos de Bragança Paulista e atendemos o Brasil todo, 100% online.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">Seu site pode estar no ar semana que vem.</h2>
+    <div class="ctas rv">
+      <a class="btn btn-primary" href="https://wa.me/5511945920335?text=Ol%C3%A1%2C%20quero%20meu%20site!" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+      <span class="tech" style="color:var(--steel)">Resposta em até 2 horas · seg a sex</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site tech">
+  <span>køde © 2026 — Bragança Paulista, SP</span>
+  <span><a href="/privacidade.html">Privacidade</a> · <a href="/blog/">Blog</a></span>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// painel CRM: troca de marca
+const panel=document.getElementById('panel'),pname=document.getElementById('pname');
+panel.querySelectorAll('.swatches button').forEach(b=>b.addEventListener('click',()=>{
+  panel.style.setProperty('--accent',b.dataset.c);pname.textContent=b.dataset.n;
+  panel.querySelectorAll('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
+// telas flutuantes: a lista traz a tela correspondente para frente
+const screens=[...document.querySelectorAll('.screen')];
+function focusScreen(i){screens.forEach((s,k)=>s.dataset.pos=(k-i+3)%3);document.querySelectorAll('#seek a').forEach(a=>a.classList.toggle('active',a.dataset.i==i));}
+document.querySelectorAll('#seek a[data-i]').forEach(a=>{a.addEventListener('mouseenter',()=>focusScreen(+a.dataset.i));a.addEventListener('focus',()=>focusScreen(+a.dataset.i));});
+// "pergunte qualquer coisa" → abre o WhatsApp com a pergunta
+document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();const q=e.target.q.value.trim();
+  window.open('https://wa.me/5511945920335?text='+encodeURIComponent(q||'Olá! Tenho uma dúvida sobre os sites da køde.'),'_blank','noopener');});
+
+/* ─────────────────────────────────────────────────────────
+   RASTRO DE PARTÍCULAS NO CURSOR
+   A cada movimento, nascem partículas ao longo do caminho do mouse
+   (interpoladas, para o rastro não ter "buracos" em movimentos rápidos).
+   Elas herdam parte da velocidade do cursor, sofrem arrasto, sobem
+   levemente e apagam. Desenho com "lighter" = brilho somado, igual
+   ao bokeh da cena 3D. Sprites pré-renderizados deixam isso barato.
+   ───────────────────────────────────────────────────────── */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=document.getElementById('trail'),ctx=c.getContext('2d');
+  const DPR=Math.min(devicePixelRatio,2);
+  const fit=()=>{c.width=innerWidth*DPR;c.height=innerHeight*DPR;};
+  fit(); addEventListener('resize',fit);
+  // sprite de brilho por cor da marca
+  const colors=[['#4B7BFF',.5],['#8FAEFF',.22],['#b8c8d8',.14],['#f0f4f8',.08],['#818cf8',.06]];
+  const sprites=colors.map(([hex])=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d');
+    const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.18,hex);r.addColorStop(.5,hex+'55');r.addColorStop(1,hex+'00');
+    g.fillStyle=r;g.fillRect(0,0,64,64);return s;});
+  const pickC=()=>{let r=Math.random(),a=0;for(let i=0;i<colors.length;i++){a+=colors[i][1];if(r<=a)return i}return 0};
+  const P=[];const MAX=1400;
+  let lx=null,ly=null,lt=0,running=false;
+  function spawn(x,y,vx,vy){
+    if(P.length>=MAX) P.shift();
+    const big=Math.random()<.12;            // alguns discos grandes e fracos (bokeh)
+    P.push({x,y,vx:vx*.12+(Math.random()-.5)*1.4,vy:vy*.12+(Math.random()-.5)*1.4-.25,
+      life:1,decay:big?.009+Math.random()*.008:.011+Math.random()*.02,
+      s:big?16+Math.random()*20:3+Math.random()*8,a:big?.3:1,ci:pickC(),ph:Math.random()*6.28});
+  }
+  function move(x,y){
+    const t=performance.now();
+    if(lx===null){lx=x;ly=y;lt=t;}
+    const dx=x-lx,dy=y-ly,dist=Math.hypot(dx,dy),dt=Math.max(16,t-lt);
+    const vx=dx/dt*16,vy=dy/dt*16;
+    const n=Math.min(22,2+Math.floor(dist/3));
+    for(let i=0;i<n;i++){const f=i/n;spawn(lx+dx*f,ly+dy*f,vx,vy);}
+    lx=x;ly=y;lt=t;
+    if(!running){running=true;requestAnimationFrame(tick);}
+  }
+  addEventListener('pointermove',e=>move(e.clientX,e.clientY),{passive:true});
+  addEventListener('pointerleave',()=>{lx=null});
+  addEventListener('blur',()=>{lx=null});
+  function tick(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){
+      const p=P[i];
+      p.vx*=.94;p.vy*=.94;p.vy-=.02;                 // arrasto + leve flutuação
+      p.ph+=.08;p.x+=p.vx+Math.sin(p.ph)*.25;p.y+=p.vy;
+      p.life-=p.decay;
+      if(p.life<=0){P.splice(i,1);continue;}
+      const s=p.s*(.4+p.life*.6)*DPR;
+      ctx.globalAlpha=p.a*p.life*p.life;
+      ctx.drawImage(sprites[p.ci],p.x*DPR-s,p.y*DPR-s,s*2,s*2);
+    }
+    ctx.globalAlpha=1;
+    if(P.length) requestAnimationFrame(tick); else {running=false;ctx.clearRect(0,0,c.width,c.height);}
+  }
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){}
+if(renderer){
+const DPR=Math.min(devicePixelRatio,1.75);
+renderer.setPixelRatio(DPR);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x020408);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.03).texture;
+
+const camera=new THREE.PerspectiveCamera(38,1,0.1,200);
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.5,.45,.78);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ─────────────────────────────────────────────────────────
+   PARTÍCULAS BOKEH (técnica: point sprites com "círculo de confusão")
+   Cada ponto calcula a distância até o plano de foco da câmera.
+   Longe do foco → disco maior, mais transparente e com borda clara
+   (bokeh de lente). No foco → ponto pequeno e nítido. Mistura aditiva
+   faz as nuvens "acenderem" onde se sobrepõem.
+   ───────────────────────────────────────────────────────── */
+const COUNT = innerWidth<760 ? 4200 : 9000;
+const pos=new Float32Array(COUNT*3), col=new Float32Array(COUNT*3), size=new Float32Array(COUNT), seed=new Float32Array(COUNT);
+// paleta køde: azul da marca domina; aço e branco frio; um pouco do índigo do site
+const palette=[[0x4B7BFF,.46],[0x8FAEFF,.18],[0xb8c8d8,.16],[0x8899aa,.08],[0xf0f4f8,.07],[0x818cf8,.05]].map(([h,w])=>[new THREE.Color(h),w]);
+const pick=()=>{let r=Math.random(),a=0;for(const [c,w] of palette){a+=w;if(r<=a)return c}return palette[0][0]};
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+// nuvens: aglomerado sob o objeto, colunas laterais, faixa alta e um campo esparso ao fundo
+// aglomerados densos com vazios escuros entre eles (o que dá profundidade)
+const clusters=[
+  {c:[.4,-1.5,-.4],s:[1.7,1.0,1.4],n:.30},
+  {c:[3.6,.6,-2.5],s:[1.0,2.4,1.4],n:.16},
+  {c:[-4.2,1.8,-4],s:[1.2,1.8,1.6],n:.10},
+  {c:[2.2,3.0,-7],s:[2.6,1.2,2.0],n:.10},
+  {c:[6.5,-2.2,-5],s:[1.6,1.4,1.6],n:.08},
+  {c:[0,0,-18],s:[18,10,6],n:.26}
+];
+let k=0;
+for(const cl of clusters){
+  const n=Math.floor(COUNT*cl.n);
+  for(let i=0;i<n&&k<COUNT;i++,k++){
+    pos[k*3]=cl.c[0]+gauss()*cl.s[0]; pos[k*3+1]=cl.c[1]+gauss()*cl.s[1]; pos[k*3+2]=cl.c[2]+gauss()*cl.s[2];
+    const c=pick(); col[k*3]=c.r; col[k*3+1]=c.g; col[k*3+2]=c.b;
+    size[k]=Math.pow(Math.random(),3)*1.6+.25; seed[k]=Math.random()*100;
+  }
+}
+for(;k<COUNT;k++){pos[k*3]=(Math.random()-.5)*30;pos[k*3+1]=(Math.random()-.5)*18;pos[k*3+2]=-10-Math.random()*20;const c=pick();col.set([c.r,c.g,c.b],k*3);size[k]=.3;seed[k]=Math.random()*100;}
+const pg=new THREE.BufferGeometry();
+pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+pg.setAttribute('aSize',new THREE.BufferAttribute(size,1));
+pg.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
+const pmat=new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,
+  uniforms:{uTime:{value:0},uFocus:{value:9},uAperture:{value:1.0},uScale:{value:innerHeight*DPR*.5},uFade:{value:1},uMask:{value:1},uMouse:{value:new THREE.Vector3(99,99,0)}},
+  vertexShader:`
+    attribute float aSize; attribute float aSeed;
+    uniform float uTime,uFocus,uAperture,uScale,uMask; uniform vec3 uMouse;
+    varying vec3 vColor; varying float vAlpha; varying float vCoc;
+    void main(){
+      vec3 p=position;
+      // deriva lenta, como poeira em suspensão
+      p.x+=sin(uTime*.12+aSeed)*.18; p.y+=cos(uTime*.10+aSeed*1.3)*.22; p.z+=sin(uTime*.08+aSeed*.7)*.15;
+      // o cursor empurra a poeira próxima (no plano do objeto)
+      vec2 d=p.xy-uMouse.xy; float md=length(d);
+      p.xy+=normalize(d+1e-4)*uMouse.z*.6*exp(-md*md*1.8)*smoothstep(4.,0.,abs(p.z));
+      vec4 mv=modelViewMatrix*vec4(p,1.);
+      float dist=-mv.z;
+      float coc=abs(dist-uFocus)*uAperture/dist;
+      float px=(aSize*.06+coc*.55)*uScale/dist;
+      gl_PointSize=clamp(px,1.,90.);
+      vAlpha=clamp(1.6/(1.+coc*9.),.03,1.)*smoothstep(.2,2.,dist);
+      vCoc=clamp(coc*4.,0.,1.);
+      vColor=color;
+      gl_Position=projectionMatrix*mv;
+      // área do texto do hero (canto inferior esquerdo) fica quase limpa
+      vec2 sp=gl_Position.xy/gl_Position.w;
+      float txt=smoothstep(.15,-.25,sp.x)*smoothstep(.35,-.05,sp.y);
+      vAlpha*=1.-txt*.85*uMask;
+      // fundo distante bem mais fraco
+      vAlpha*=mix(1.,.35,smoothstep(8.,20.,dist));
+    }`,
+  fragmentShader:`
+    uniform float uFade;
+    varying vec3 vColor; varying float vAlpha; varying float vCoc;
+    void main(){
+      float d=length(gl_PointCoord-.5);
+      if(d>.5) discard;
+      float disc=smoothstep(.5,.5-mix(.25,.05,vCoc),d);
+      float rim=smoothstep(.28,.48,d)*vCoc*.6;
+      float core=exp(-d*d*28.)*(1.-vCoc);
+      float a=(disc*(.55+rim)+core)*vAlpha*uFade;
+      gl_FragColor=vec4(vColor*a,a);
+    }`
+});
+const particles=new THREE.Points(pg,pmat);
+scene.add(particles);
+
+/* ─── o "ø" em cromo iridescente, com halo e fita cromada ─── */
+const chrome=new THREE.MeshPhysicalMaterial({color:0xdfe6ff,metalness:1,roughness:.16,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[260,520],clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.4});
+const dark=new THREE.MeshPhysicalMaterial({color:0x0f2040,metalness:.9,roughness:.28,clearcoat:1,envMapIntensity:1.1});
+const obj=new THREE.Group();
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.15,48,128),chrome);
+const bar=new THREE.Mesh(new RoundedBoxGeometry(.16,1.75,.24,5,.07),chrome); bar.rotation.z=-.62;
+const halo=new THREE.Mesh(new THREE.TorusGeometry(1.05,.05,32,160),dark);
+const halo2=new THREE.Mesh(new THREE.TorusGeometry(1.05,.012,16,160),new THREE.MeshBasicMaterial({color:0x4B7BFF}));
+halo2.position.z=.055;
+obj.add(ring,bar,halo,halo2);
+const pts=[];for(let i=0;i<=80;i++){const t=i/80*Math.PI*2;pts.push(new THREE.Vector3(Math.sin(t)*.95,-1.05-Math.sin(t*.5)**2*1.5,Math.sin(t*2)*.5-.4));}
+const ribbon=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),260,.018,10,true),new THREE.MeshPhysicalMaterial({color:0x8899aa,metalness:1,roughness:.22,iridescence:.8,iridescenceThicknessRange:[260,520],envMapIntensity:.9}));
+obj.add(ribbon);
+scene.add(obj);
+const key=new THREE.PointLight(0x4B7BFF,30,12,1.5); key.position.set(-2,1.5,2.5); scene.add(key);
+const fill=new THREE.PointLight(0xb8c8d8,14,12,1.5); fill.position.set(2.5,-1,2); scene.add(fill);
+
+/* anotações técnicas presas ao objeto */
+const notes=[
+  {p:[.9,.9,.2],k:'05',t:'dias úteis'},
+  {p:[-1.05,.35,.1],k:'WA',t:'WhatsApp em todas as páginas'},
+  {p:[-.7,-.75,.1],k:'G',t:'Pronto para o Google'},
+  {p:[.95,-.45,.1],k:'R$',t:'a partir de 500'}
+];
+const annos=document.querySelector('.annos'),links=document.querySelector('svg.links');
+const born=performance.now();
+notes.forEach(n=>{
+  n.el=document.createElement('div');n.el.className='anno';n.el.innerHTML=`<b>${n.k}</b>${n.t}`;annos.appendChild(n.el);
+  n.line=document.createElementNS('http://www.w3.org/2000/svg','line');n.dot=document.createElementNS('http://www.w3.org/2000/svg','circle');n.dot.setAttribute('r',3);
+  links.append(n.line,n.dot);
+});
+const v=new THREE.Vector3();
+function place(fade){
+  const w=innerWidth,h=innerHeight,age=(performance.now()-born)/1000;
+  notes.forEach((n,i)=>{
+    v.set(...n.p).applyMatrix4(obj.matrixWorld).project(camera);
+    const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
+    const dx=(n.p[0]>0?1:-1)*80,dy=(n.p[1]>0?-1:1)*28,lx=x+dx,ly=y+dy;
+    n.dot.setAttribute('cx',x);n.dot.setAttribute('cy',y);
+    n.line.setAttribute('x1',x);n.line.setAttribute('y1',y);n.line.setAttribute('x2',lx);n.line.setAttribute('y2',ly);
+    const r=n.el.getBoundingClientRect();
+    let ax=dx>0?lx+8:lx-r.width-8; ax=Math.max(12,Math.min(w-r.width-12,ax));
+    n.el.style.transform=`translate(${ax}px,${ly-r.height/2}px)`;
+    const intro=reduce?1:Math.min(1,Math.max(0,(age-1-i*.22)/.8));
+    const o=intro*fade;
+    n.el.style.opacity=o; n.line.style.opacity=n.dot.style.opacity=o*.8;
+  });
+}
+
+let mx=0,my=0,sx=0,sy=0,narrow=false,push=0,lastMove=0;
+const mouseWorld=new THREE.Vector3(),ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),ndc=new THREE.Vector2();
+addEventListener('pointermove',e=>{
+  mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+  ndc.set(mx*2,-my*2); ray.setFromCamera(ndc,camera); ray.ray.intersectPlane(plane,mouseWorld);
+  push=Math.min(1,push+.15); lastMove=performance.now();
+},{passive:true});
+function resize(){
+  const w=innerWidth,h=innerHeight; narrow=w<760;
+  renderer.setSize(w,h,false); composer.setSize(w,h); bloom.setSize(w,h);
+  camera.aspect=w/h; camera.fov=narrow?52:38; camera.updateProjectionMatrix();
+  pmat.uniforms.uScale.value=h*DPR*.5;
+}
+addEventListener('resize',resize); resize();
+
+const clock=new THREE.Clock();
+function frame(){
+  const t=reduce?0:clock.getElapsedTime();
+  const p=Math.min(scrollY/innerHeight,6);
+  sx+=(mx-sx)*.035; sy+=(my-sy)*.035;
+  obj.position.set(0,(narrow?1.9:.9)+p*5,0); ribbon.visible=!narrow;
+  obj.rotation.set(sy*.25+Math.sin(t*.3)*.05, sx*.5+Math.sin(t*.25)*.25+p*.4, 0);
+  camera.position.set(sx*.8,.4-sy*.4-p*.35,9-p*1.25);
+  camera.lookAt(0,narrow?.2:-.1-p*.35,-2);
+  pmat.uniforms.uFocus.value=THREE.MathUtils.lerp(camera.position.z-obj.position.z,12,Math.min(p,1));
+  pmat.uniforms.uTime.value=t;
+  pmat.uniforms.uFade.value=1-Math.min(p,1)*.55; pmat.uniforms.uMask.value=narrow?.6:1-Math.min(p,1);
+  if(performance.now()-lastMove>120) push*=.94;
+  pmat.uniforms.uMouse.value.set(mouseWorld.x,mouseWorld.y,push);
+  particles.rotation.y=t*.008;
+  key.intensity=28+Math.sin(t*1.1)*4;
+  composer.render();
+  place(Math.max(0,1-p*2.5));
+  if(!reduce) requestAnimationFrame(frame);
+}
+if(reduce) addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+frame();
+}
+</script>
+</body>
+</html>
