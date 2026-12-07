@@ -104,6 +104,7 @@ main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
 
 <div class="toast" id="toast"></div>
 
+<script src="/js/sanitize.js"></script>
 <script>
 let token = ''
 
@@ -120,7 +121,7 @@ fetch('/api/admin/verify', { credentials: 'same-origin' })
   .catch(() => location.href = '/blog/admin')
 
 async function logout() {
-  await fetch('/api/admin/auth', { method: 'DELETE', credentials: 'same-origin' })
+  await fetch('/api/admin/auth', { method: 'DELETE', credentials: 'same-origin', headers: { 'X-Requested-With': 'k0de' } })
   location.href = '/blog/admin'
 }
 
@@ -141,7 +142,7 @@ async function toggleStatus(id, currentStatus) {
   const res = await fetch(`/api/blog/posts?id=${id}`, {
     method: 'PATCH',
     credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'k0de' },
     body: JSON.stringify({ status: newStatus }),
   })
   if (res.ok) { showToast(newStatus === 'published' ? 'Post publicado!' : 'Movido para rascunho'); loadPosts() }
@@ -153,6 +154,7 @@ async function deletePost(id, title) {
   const res = await fetch(`/api/blog/posts?id=${id}`, {
     method: 'DELETE',
     credentials: 'same-origin',
+    headers: { 'X-Requested-With': 'k0de' },
   })
   if (res.ok) { showToast('Post deletado'); loadPosts() }
   else showToast('Erro ao deletar', 'error')
@@ -188,10 +190,10 @@ async function loadPosts() {
 
     document.getElementById('postsBody').innerHTML = posts.map(p => `
       <tr>
-        <td>${p.cover_url ? `<img class="post-thumb" src="${p.cover_url}" alt=""/>` : '<div class="post-thumb"></div>'}</td>
-        <td><div class="post-title-cell" title="${p.title}">${p.title}</div></td>
-        <td><span class="tag-chip">${p.tag || '—'}</span></td>
-        <td><span class="status-badge status-${p.status}">${p.status === 'published' ? '✓ Publicado' : '◷ Rascunho'}</span></td>
+        <td>${p.cover_url ? `<img class="post-thumb" src="${escHtml(p.cover_url)}" alt=""/>` : '<div class="post-thumb"></div>'}</td>
+        <td><div class="post-title-cell" title="${escHtml(p.title)}">${escHtml(p.title)}</div></td>
+        <td><span class="tag-chip">${escHtml(p.tag || '—')}</span></td>
+        <td><span class="status-badge status-${p.status === 'published' ? 'published' : 'draft'}">${p.status === 'published' ? '✓ Publicado' : '◷ Rascunho'}</span></td>
         <td class="date-cell">${formatDate(p.published_at || p.created_at)}</td>
         <td>
           <div class="actions">
@@ -199,7 +201,7 @@ async function loadPosts() {
             <button class="btn btn-sm ${p.status === 'published' ? 'btn-ghost' : 'btn-success'}" onclick="toggleStatus('${p.id}','${p.status}')">
               ${p.status === 'published' ? 'Despublicar' : 'Publicar'}
             </button>
-            <button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}','${p.title.replace(/'/g, "\\'")}')">Deletar</button>
+            <button class="btn btn-danger btn-sm" data-title="${escHtml(p.title)}" onclick="deletePost('${escHtml(p.id)}',this.dataset.title)">Deletar</button>
           </div>
         </td>
       </tr>

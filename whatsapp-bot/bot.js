@@ -13,8 +13,33 @@ require('dotenv').config()
 const express = require('express')
 const Anthropic = require('@anthropic-ai/sdk')
 
+const crypto = require('crypto')
+
+// Falha fechado: sem segredo configurado o bot não inicia (evita webhook aberto).
+const WEBHOOK_SECRET = (process.env.WEBHOOK_SECRET || '').trim()
+if (WEBHOOK_SECRET.length < 24) {
+  console.error('WEBHOOK_SECRET ausente ou curto (mín. 24 caracteres). Defina no .env e envie o mesmo valor no header x-webhook-secret configurado na Evolution API.')
+  process.exit(1)
+}
+function secretOk(req) {
+  const a = crypto.createHash('sha256').update(String(req.headers['x-webhook-secret'] || '')).digest()
+  const b = crypto.createHash('sha256').update(WEBHOOK_SECRET).digest()
+  return crypto.timingSafeEqual(a, b)
+}
+
+// Limite de mensagens por número (anti-abuso e proteção do custo da API de IA)
+const rate = new Map()
+function allowed(phone, max = 8, windowMs = 60_000) {
+  const now = Date.now(), r = rate.get(phone)
+  if (!r || r.reset <= now) { rate.set(phone, { n: 1, reset: now + windowMs }); return true }
+  r.n++
+  return r.n <= max
+}
+setInterval(() => { const now = Date.now(); for (const [k, v] of rate) if (v.reset <= now) rate.delete(k) }, 60_000).unref()
+
 const app = express()
-app.use(express.json())
+app.disable('x-powered-by')
+app.use(express.json({ limit: '100kb' }))
 
 const claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
@@ -137,6 +162,10 @@ async function getAIResponse(phone, userMessage) {
 
 // Webhook principal — recebe mensagens do Evolution API
 app.post('/webhook', async (req, res) => {
+  if (!secretOk(req)) {
+    console.warn(JSON.stringify({ level: 'security', event: 'webhook_unauthorized', ip: req.ip, ts: new Date().toISOString() }))
+    return res.sendStatus(401)
+  }
   // Responde 200 imediatamente para o Evolution API não reenviar
   res.sendStatus(200)
 
@@ -158,12 +187,18 @@ app.post('/webhook', async (req, res) => {
     if (!text) return
 
     const phone = from.replace('@s.whatsapp.net', '')
+    if (!/^d{8,20}$/.test(phone)) return
+    if (!allowed(phone)) {
+      console.warn(JSON.stringify({ level: 'security', event: 'user_rate_limited', phone: phone.slice(0, 4) + '***', ts: new Date().toISOString() }))
+      return
+    }
+    if (text.length > 2000) return
 
-    console.log(`[${new Date().toLocaleTimeString('pt-BR')}] 📩 ${phone}: ${text.slice(0, 80)}`)
+    console.log(`[${new Date().toLocaleTimeString('pt-BR')}] 📩 ${phone.slice(0, 4)}*** (${text.length} chars)`)
 
     const reply = await getAIResponse(phone, text)
 
-    console.log(`[${new Date().toLocaleTimeString('pt-BR')}] 🤖 Bot → ${phone}: ${reply.slice(0, 80)}`)
+    console.log(`[${new Date().toLocaleTimeString('pt-BR')}] 🤖 Bot → ${phone.slice(0, 4)}***`)
 
     await sendWhatsAppMessage(from, reply)
 

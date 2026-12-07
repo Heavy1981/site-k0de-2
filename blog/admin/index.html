@@ -85,7 +85,7 @@ async function doLogin(e) {
     const res = await fetch('/api/admin/auth', {
       method: 'POST',
       credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'k0de' },
       body: JSON.stringify({ password: pwd }),
     })
     const data = await res.json()

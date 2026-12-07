@@ -85,6 +85,7 @@ footer a:hover{color:var(--blue)}
   <p>© 2025 <a href="/">køde</a> — Sites, Atendimento e Presença Digital</p>
 </footer>
 
+<script src="/js/sanitize.js"></script>
 <script>
 function esc(str) {
   return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
@@ -131,7 +132,7 @@ async function loadPost() {
           <span>${readingTime(post.content)} de leitura</span>
         </div>
         ${safeUrl ? `<img class="post-cover" src="${esc(safeUrl)}" alt="${esc(post.title)}"/>` : ''}
-        <div class="post-content">${post.content || ''}</div>
+        <div class="post-content">${sanitizeHtml(post.content)}</div>
         <div class="post-footer">
           <a href="/blog">← Todos os artigos</a>
           <a href="/">køde.com.br</a>

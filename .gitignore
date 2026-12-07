@@ -39,3 +39,13 @@ next-env.d.ts
 .vercel
 n8n/workflow-whatsapp-ai.json
 n8n/workflow-lead-capture.json
+
+# segredos / backups (reforço)
+.env*
+!.env.example
+!whatsapp-bot/.env.example
+*.backup
+*.bak
+*.key
+*.p12
+n8n/

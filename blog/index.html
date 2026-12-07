@@ -118,6 +118,7 @@ footer a:hover{color:var(--blue)}
   <p>© 2025 <a href="/">køde</a> — Sites, Atendimento e Presença Digital</p>
 </footer>
 
+<script src="/js/sanitize.js"></script>
 <script>
 let allPosts = []
 
@@ -139,14 +140,14 @@ function renderCards(posts) {
     return
   }
   grid.innerHTML = posts.map(p => `
-    <a class="post-card" href="/blog/post/${p.slug}">
-      ${p.cover_url
-        ? `<img class="post-card-img" src="${p.cover_url}" alt="${p.title}" loading="lazy"/>`
+    <a class="post-card" href="/blog/post/${encodeURIComponent(p.slug)}">
+      ${(p.cover_url && String(p.cover_url).toLowerCase().startsWith('https://'))
+        ? `<img class="post-card-img" src="${escHtml(p.cover_url)}" alt="${escHtml(p.title)}" loading="lazy"/>`
         : `<div class="post-card-img-placeholder">✦</div>`}
       <div class="post-card-body">
-        <span class="post-card-tag">${p.tag || 'Blog'}</span>
-        <h2 class="post-card-title">${p.title}</h2>
-        ${p.excerpt ? `<p class="post-card-excerpt">${p.excerpt}</p>` : ''}
+        <span class="post-card-tag">${escHtml(p.tag || 'Blog')}</span>
+        <h2 class="post-card-title">${escHtml(p.title)}</h2>
+        ${p.excerpt ? `<p class="post-card-excerpt">${escHtml(p.excerpt)}</p>` : ''}
         <div class="post-card-meta">
           <span>${formatDate(p.published_at)}</span>
           <span>· ${readingTime(p.content)} de leitura</span>

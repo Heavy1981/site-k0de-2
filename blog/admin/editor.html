@@ -267,7 +267,7 @@ async function handleImage(e) {
       const res = await fetch('/api/blog/upload', {
         method: 'POST',
         credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'k0de' },
         body: JSON.stringify({ filename: file.name, contentType: file.type, base64 }),
       })
       const data = await res.json()
@@ -316,14 +316,14 @@ async function save(status) {
       res = await fetch(`/api/blog/posts?id=${editId}`, {
         method: 'PATCH',
         credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'k0de' },
         body: JSON.stringify(payload),
       })
     } else {
       res = await fetch('/api/blog/posts', {
         method: 'POST',
         credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'k0de' },
         body: JSON.stringify(payload),
       })
     }

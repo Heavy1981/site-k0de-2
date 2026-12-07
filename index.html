@@ -6,7 +6,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc; connect-src 'self' https://auto-pessoal-n8n.bm46zl.easypanel.host;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='40%25' cy='35%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%231a1f2e'/%3E%3Cstop offset='100%25' stop-color='%230d1117'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23bg)'/%3E%3Ctext x='3' y='23' font-family='system-ui,sans-serif' font-weight='800' font-size='17' fill='%23ffffff'%3Ek%3C/text%3E%3Ctext x='13' y='23' font-family='system-ui,sans-serif' font-weight='800' font-size='17' fill='%234B7BFF'%3E%C3%B8%3C/text%3E%3C/svg%3E" />
 <title>køde — Sites em 7 dias e CRM com a sua marca | Bragança Paulista</title>
 <meta name="description" content="Empresa de tecnologia brasileira que entrega seu site profissional em 7 dias. Sites a partir de R$ 500 para clínicas, restaurantes, advogados e mais. Em breve: CRM køde com a sua marca, integrado ao WhatsApp e aos apps de delivery." />
@@ -999,8 +999,8 @@ footer{background:rgba(2,4,8,.55)!important}
       <div class="newsletter-label">Newsletter køde</div>
       <h3 class="newsletter-title">Dicas de tecnologia e vendas<br>direto no seu email.</h3>
       <p class="newsletter-sub">Conteúdo sobre sites, CRM e tendências digitais para negócios — e o aviso do lançamento do CRM køde. Sem spam.</p>
-      <form class="newsletter-form" onsubmit="submitNewsletter(event)">
-        <input class="newsletter-input" type="email" placeholder="seu@email.com" required id="nlEmail">
+      <form class="newsletter-form" onsubmit="submitNewsletter(event)"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input class="newsletter-input" type="email" maxlength="254" placeholder="seu@email.com" required id="nlEmail">
         <button class="newsletter-btn" type="submit">Quero receber</button>
       </form>
       <p class="newsletter-note" id="nlMsg"></p>
@@ -1131,6 +1131,7 @@ function switchServico(tipo){
   document.getElementById('camposAutomacao').style.display=tipo==='automacao'?'':'none';
   document.getElementById('briefTitle').textContent=tipo==='site'?'Briefing — Criação de Site':'Lista de espera — CRM køde';
 }
+function sendLead(data){return fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'k0de'},body:JSON.stringify(data)})}
 function submitBriefing(e){
   e.preventDefault();
   const f=document.getElementById('briefingForm');
@@ -1163,7 +1164,7 @@ function submitBriefing(e){
       `*Referências:* ${payload.referencias||'Nenhuma'}\n`+
       `*Informações extras:* ${payload.info||'Nenhuma'}`;
   }
-  fetch('https://auto-pessoal-n8n.bm46zl.easypanel.host/webhook/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(()=>{});
+  payload.website=f.website?f.website.value:'';sendLead(payload).catch(()=>{});
   window.open(`https://wa.me/5511945920335?text=${encodeURIComponent(msg)}`,'_blank');
   closeBriefing();
   f.reset();
@@ -1172,16 +1173,14 @@ function submitBriefing(e){
 // NEWSLETTER
 function submitNewsletter(e){
   e.preventDefault();
-  const email=document.getElementById('nlEmail').value;
+  const email=document.getElementById('nlEmail').value.trim();
   const msg=document.getElementById('nlMsg');
-  fetch('https://auto-pessoal-n8n.bm46zl.easypanel.host/webhook/lead',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({tipo:'newsletter',email})
-  }).catch(()=>{});
-  msg.textContent='✓ Inscrito! Você receberá nossos conteúdos em breve.';
-  msg.style.color='#4b7bff';
-  e.target.reset();
+  const hp=e.target.querySelector('[name="website"]');
+  if(!/^[^s@]+@[^s@]+.[^s@]{2,}$/.test(email)){msg.textContent='Digite um e-mail válido.';msg.style.color='#ff6b6b';return}
+  sendLead({tipo:'newsletter',email,website:hp?hp.value:''}).then(r=>{
+    if(r.ok){msg.textContent='✓ Inscrito! Você receberá nossos conteúdos em breve.';msg.style.color='#4b7bff';e.target.reset()}
+    else{msg.textContent='Não foi possível inscrever agora. Tente novamente em instantes.';msg.style.color='#ff6b6b'}
+  }).catch(()=>{msg.textContent='Sem conexão. Tente novamente.';msg.style.color='#ff6b6b'});
 }
 
 // SMOOTH SCROLL
@@ -1195,7 +1194,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
       <h3 id="briefTitle">Briefing køde</h3>
       <p>Preencha em menos de 2 minutos. Recebemos pelo WhatsApp e entramos em contato.</p>
     </div>
-    <form id="briefingForm" onsubmit="submitBriefing(event)">
+    <form id="briefingForm" onsubmit="submitBriefing(event)"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
       <!-- TIPO DE SERVIÇO -->
       <div class="brief-group">
@@ -1212,11 +1211,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
       <div class="brief-row">
         <div class="brief-group">
           <label class="brief-label">Seu nome *</label>
-          <input class="brief-input" name="nome" type="text" placeholder="Ex: João Silva" required>
+          <input class="brief-input" name="nome" type="text" maxlength="100" placeholder="Ex: João Silva" required>
         </div>
         <div class="brief-group">
           <label class="brief-label">Nome da empresa *</label>
-          <input class="brief-input" name="empresa" type="text" placeholder="Ex: Clínica Sorrir" required>
+          <input class="brief-input" name="empresa" type="text" maxlength="120" placeholder="Ex: Clínica Sorrir" required>
         </div>
       </div>
       <div class="brief-row">
@@ -1239,7 +1238,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
         </div>
         <div class="brief-group">
           <label class="brief-label">WhatsApp para contato *</label>
-          <input class="brief-input" name="whatsapp" type="tel" placeholder="(11) 99999-9999" required>
+          <input class="brief-input" name="whatsapp" type="tel" maxlength="25" inputmode="tel" placeholder="(11) 99999-9999" required>
         </div>
       </div>
 
@@ -1284,7 +1283,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
         </div>
         <div class="brief-group">
           <label class="brief-label">Sites de referência (opcional)</label>
-          <input class="brief-input" name="referencias" type="text" placeholder="Ex: site.com.br, outro.com — sites que você gosta">
+          <input class="brief-input" name="referencias" type="text" maxlength="400" placeholder="Ex: site.com.br, outro.com — sites que você gosta">
         </div>
       </div>
 
@@ -1322,7 +1321,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
       <!-- INFO ADICIONAL (comum) -->
       <div class="brief-group">
         <label class="brief-label">Informações adicionais (opcional)</label>
-        <textarea class="brief-textarea" name="info" placeholder="Descreva seu negócio, dúvidas ou qualquer detalhe que ajude..."></textarea>
+        <textarea class="brief-textarea" name="info" maxlength="2000" placeholder="Descreva seu negócio, dúvidas ou qualquer detalhe que ajude..."></textarea>
       </div>
 
       <div class="brief-divider"></div>

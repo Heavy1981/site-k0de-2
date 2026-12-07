@@ -1,51 +1,48 @@
-const crypto = require('crypto')
-const ADMIN_PASSWORD = (process.env.BLOG_ADMIN_PASSWORD || '').trim()
-const SEVEN_DAYS = 60 * 60 * 24 * 7
-
-function sessionToken(password) {
-  return crypto.createHmac('sha256', 'kode-session-v1').update(password).digest('hex')
-}
-
-function setCookie(res, token) {
-  res.setHeader('Set-Cookie',
-    `blog_admin=${token}; HttpOnly; Secure; SameSite=Strict; Max-Age=${SEVEN_DAYS}; Path=/`)
-}
-
-function clearCookie(res) {
-  res.setHeader('Set-Cookie',
-    'blog_admin=; HttpOnly; Secure; SameSite=Strict; Max-Age=0; Path=/')
-}
+const S = require('../_lib/security')
 
 const delay = ms => new Promise(r => setTimeout(r, ms))
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', 'same-origin')
-  res.setHeader('Access-Control-Allow-Methods', 'POST, DELETE, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  S.baseHeaders(res)
 
-  if (req.method === 'OPTIONS') return res.status(200).end()
+  // Sem CORS: o painel admin é same-origin. Preflight de outra origem é recusado.
+  if (req.method === 'OPTIONS') return res.status(204).end()
 
   if (req.method === 'DELETE') {
-    clearCookie(res)
+    if (!S.csrfOk(req)) return res.status(403).json({ error: 'Forbidden' })
+    S.clearSessionCookie(res)
     return res.status(200).json({ ok: true })
   }
 
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  if (!S.csrfOk(req)) {
+    S.securityLog('login_csrf_blocked', req)
+    return res.status(403).json({ error: 'Forbidden' })
+  }
 
-  const { password } = req.body || {}
+  // Limite de tentativas por IP: 5 falhas / 15 min
+  const key = 'login:' + S.clientIp(req)
+  const lim = S.rateLimit(key, 5, 15 * 60 * 1000)
+  if (!lim.ok) {
+    S.securityLog('login_rate_limited', req)
+    res.setHeader('Retry-After', String(lim.retryAfter))
+    return res.status(429).json({ error: 'Muitas tentativas. Tente novamente mais tarde.' })
+  }
 
-  if (!password || !ADMIN_PASSWORD) {
+  const password = req.body && typeof req.body.password === 'string' ? req.body.password : ''
+  if (!password || password.length > 200 || !S.ADMIN_PASSWORD) {
     return res.status(400).json({ error: 'Missing credentials' })
   }
 
-  // Constant-time delay on every attempt to slow brute force
-  await delay(800)
+  await delay(600)
 
-  if (!crypto.timingSafeEqual(Buffer.from(password), Buffer.from(ADMIN_PASSWORD))) {
-    await delay(1200)
+  if (!S.safeEqual(password, S.ADMIN_PASSWORD)) {
+    S.securityLog('login_failed', req, { attempt: 6 - lim.remaining - 1 })
+    await delay(1000)
     return res.status(401).json({ error: 'Senha incorreta' })
   }
 
-  setCookie(res, sessionToken(ADMIN_PASSWORD))
+  S.resetLimit(key)
+  S.setSessionCookie(res, S.createSessionToken())
   res.status(200).json({ ok: true })
 }
