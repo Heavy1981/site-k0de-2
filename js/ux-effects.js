@@ -109,7 +109,16 @@
     '.fx-cs-cross .fx-ring.big::before,.fx-cs-cross .fx-ring.big::after{transform:rotate(45deg) scale(1.35)}',
     '.fx-cs-trail .fx-ring{display:none}',
     '.fx-trail{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:99998;opacity:0;background:var(--fx-accent);transition:opacity .25s}',
-    '.fx-trail.on{opacity:var(--o)}'
+    '.fx-trail.on{opacity:var(--o)}',
+    // orbit: ponto central com 3 faíscas que orbitam o mouse (abrem mais nos links)
+    '.fx-cs-orbit .fx-ring{display:none}',
+    '.fx-orb{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--fx-accent);box-shadow:0 0 9px var(--fx-accent);pointer-events:none;z-index:99998;opacity:0;transition:opacity .25s}',
+    '.fx-orb.on{opacity:.9}',
+    // blinds: luz entrando por persianas, faixas diagonais que só aparecem perto do mouse
+    '.fx-sp-blinds .fx-spot{width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:0;mix-blend-mode:screen;',
+    'background-image:repeating-linear-gradient(115deg,color-mix(in srgb,var(--fx-accent) 24%,transparent) 0 16px,transparent 16px 52px);',
+    'background-position:calc(350px - var(--sx,0px)) calc(350px - var(--sy,0px));',
+    '-webkit-mask-image:radial-gradient(circle,#000 0,transparent 64%);mask-image:radial-gradient(circle,#000 0,transparent 64%)}'
   ].join('\n');
   var st = document.createElement('style');
   st.setAttribute('data-fx', '');
@@ -246,6 +255,10 @@
           document.body.appendChild(t); trail.push({ el: t, x: 0, y: 0 });
         }
       }
+      var orbs = [], angle = 0, active = false, hotNow = false;
+      if (style === 'orbit') {
+        for (var j = 0; j < 3; j++) { var o = document.createElement('div'); o.className = 'fx-orb'; document.body.appendChild(o); orbs.push(o); }
+      }
       var mx = 0, my = 0, rx = 0, ry = 0, raf = null;
       var loop = function () {
         rx += (mx - rx) * ease; ry += (my - ry) * ease;
@@ -257,6 +270,14 @@
           if (Math.abs(px - t.x) + Math.abs(py - t.y) > 0.1) moving = true;
           px = t.x; py = t.y;
         });
+        if (orbs.length) {
+          angle += 0.055;
+          orbs.forEach(function (o, k) {
+            var r = (14 + k * 7) * (hotNow ? 1.9 : 1), a = angle * (1 + k * 0.35) + k * 2.1;
+            o.style.transform = 'translate(' + (rx + Math.cos(a) * r) + 'px,' + (ry + Math.sin(a) * r) + 'px)';
+          });
+          if (active) moving = true;
+        }
         raf = moving ? requestAnimationFrame(loop) : null;
       };
       document.addEventListener('mousemove', function (e) {
@@ -264,13 +285,15 @@
         dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
         dot.classList.add('on'); ring.classList.add('on');
         trail.forEach(function (t) { t.el.classList.add('on'); });
+        orbs.forEach(function (o) { o.classList.add('on'); }); active = true;
         var hot = e.target.closest && e.target.closest('a,button,[role=button],[data-magnetic],[data-hover],summary,label');
-        ring.classList.toggle('big', !!hot);
+        ring.classList.toggle('big', !!hot); hotNow = !!hot;
         if (!raf) raf = requestAnimationFrame(loop);
       }, { passive: true });
       document.addEventListener('mouseleave', function () {
         dot.classList.remove('on'); ring.classList.remove('on');
         trail.forEach(function (t) { t.el.classList.remove('on'); });
+        orbs.forEach(function (o) { o.classList.remove('on'); }); active = false;
       });
     }
   });

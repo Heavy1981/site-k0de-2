@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1612">
+<meta name="robots" content="noindex">
+<meta name="description" content="Amostra de site criada pela køde: restaurante fictício de alta gastronomia brasileira nos Jardins, São Paulo, com cardápio, galeria, reserva simulada e localização.">
+<title>Casa Âmbar | Alta gastronomia em São Paulo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d1612'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23d9a45b' stroke-width='1.5'/%3E%3Cpath d='M19 39h26m-24-5a11 11 0 0 1 22 0H21Zm11-11v-3m-7 25h14' fill='none' stroke='%23efc98c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bg:#0d1612;--bg2:#121d17;--panel:#16231c;--line:#2c4034;--ink:#f3ecdc;--muted:#c3c9bb;--amber:#d9a45b;--amber2:#efc98c;
+  --cream:#e9e2cf;--forest:#173024;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+  --fx-accent:var(--amber);--fx-nav-bg:rgba(13,22,18,.88)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg,img{display:block}
+:focus-visible{outline:2px solid var(--amber2);outline-offset:4px}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:fixed;z-index:300;top:8px;left:8px;background:#fff;color:#111;padding:10px 14px}
+.wrap{width:min(1240px,calc(100% - 88px));margin-inline:auto}
+
+.demo-bar{background:#06100b;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--muted);text-align:center;padding:8px 16px}
+.demo-bar a{color:var(--amber2);text-decoration:underline;text-underline-offset:3px;margin-left:6px;font-weight:600}
+
+.header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:11px;font:600 26px/.92 var(--serif);letter-spacing:.14em;white-space:nowrap}
+.brand svg{width:42px;height:42px;flex:none}
+.brand small{display:block;font:500 8px/1.1 var(--sans);letter-spacing:.3em;color:var(--amber);margin-top:5px}
+nav{display:flex;align-items:center;gap:30px;font-size:.84rem;letter-spacing:.06em;color:var(--muted)}
+nav a{transition:color .2s}
+nav a:hover{color:var(--amber2)}
+nav .dd{display:flex;align-items:center}
+[data-dropdown-menu]{border-color:#3a5545!important}
+[data-dropdown-menu] a{color:var(--ink)}
+[data-dropdown-menu] a:hover{background:#1f3328!important;color:var(--amber2)}
+
+.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:10px 20px;min-height:48px;border:1px solid transparent;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.button,.filters button,.lb-btn{border-radius:999px}
+.button{padding-inline:26px}
+.outline{border-color:#8a7048;color:var(--ink)}
+.outline:hover{background:#1f3328;border-color:var(--amber)}
+.gold{background:var(--amber);color:#1c130a}
+.gold:hover{background:var(--amber2)}
+
+.label{color:var(--amber);font-size:.7rem;letter-spacing:.24em;font-weight:600;text-transform:uppercase;margin-bottom:14px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:.94}
+h1{font-size:clamp(76px,12vw,160px);letter-spacing:-.03em}
+h1 em{color:var(--amber2);font-weight:400}
+h2{font-size:clamp(46px,6vw,80px);letter-spacing:-.015em}
+
+.hero{position:relative;isolation:isolate;background:#0a120e url(hero.webp) 70% 46%/cover no-repeat}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#0a120ef7 4%,#0a120ec9 30%,#0a120e00 68%),linear-gradient(0deg,#0d1612 0,transparent 24%)}
+.hero-copy{padding-block:clamp(70px,9vw,132px) clamp(80px,9vw,130px)}
+.hero-copy>p:not(.label){color:var(--muted);font-size:1.1rem;max-width:340px;margin:22px 0 28px}
+.hero-note{position:absolute;right:4%;bottom:18px;color:var(--amber2);font-size:.62rem;letter-spacing:.2em;opacity:.85}
+
+.story{border-block:1px solid var(--line);background:var(--bg2)}
+.story-row{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.story-row+.story-row{border-top:1px solid var(--line)}
+.story-row img{width:100%;height:100%;min-height:360px;object-fit:cover}
+.story-copy{padding:clamp(28px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.story h2{font-size:clamp(42px,5vw,70px);margin-bottom:18px}
+.story-copy p:not(.label){color:var(--muted);max-width:430px}
+.story-row.flip img{order:2}
+
+.section{padding-block:96px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{min-height:42px;padding:6px 16px;border:1px solid var(--line);color:var(--muted);font-size:.82rem;letter-spacing:.06em;transition:border-color .2s,color .2s,background .2s,transform .15s}
+.filters button:hover{border-color:var(--amber)}
+.filters button:active{transform:scale(.96)}
+.filters button[aria-pressed=true]{border-color:var(--amber);color:var(--amber2);background:#1b2e23}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dish{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:box-shadow .3s}
+.dish:hover{box-shadow:0 30px 50px -34px rgba(217,164,91,.45)}
+.dish .ph{overflow:hidden;background:#0a120e}
+.dish img{width:100%;height:auto;aspect-ratio:1.4;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.dish:hover img{transform:scale(1.05)}
+.dish-copy{padding:22px;display:flex;flex-direction:column;flex:1}
+.dish .cat{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.dish h3{font-size:clamp(30px,3.4vw,44px);overflow-wrap:anywhere}
+.dish p{color:var(--muted);margin:10px 0 18px}
+.dish .price{margin-top:auto;color:var(--amber2);font:500 1.5rem/1 var(--serif)}
+.dish.plain{border-top:2px solid var(--amber)}
+
+.reservation{display:grid;grid-template-columns:.85fr 1fr 1.25fr;background:var(--forest);border-block:1px solid var(--line)}
+.reservation>img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.reservation-copy,#booking{padding:clamp(24px,3.4vw,52px)}
+.reservation h2{font-size:clamp(42px,4.6vw,64px);margin-bottom:14px}
+.reservation-copy>p:not(.label),.demo{color:var(--muted)}
+.demo{font-size:.8rem;margin-top:10px}
+#booking{align-self:center}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label:first-child{grid-column:1/-1}
+.fields label{font-size:.8rem;font-weight:600;letter-spacing:.06em;min-width:0}
+.fields input,.fields select{display:block;margin-top:6px;width:100%;min-width:0;min-height:48px;padding:8px 10px;background:#0d1612;border:1px solid #4d6656;border-radius:0}
+#booking .demo{margin:14px 0 16px;min-height:1.4em}
+
+.light{background:var(--cream);color:#1c2a21}
+.visit{display:grid;grid-template-columns:.8fr 1.3fr .9fr;align-items:start;gap:clamp(16px,3vw,36px);padding-block:56px}
+.visit h2{font-size:clamp(42px,4.6vw,62px);margin-bottom:14px}
+.visit .label{color:#7a4c1a}
+.visit p:not(.label){color:#3d4a40;margin-bottom:20px}
+.visit .outline{color:#1c2a21;border-color:#6f7d6f}
+.visit .outline:hover{background:#d6cfb8}
+.visit :focus-visible{outline-color:#7a4c1a}
+.visit iframe{width:100%;height:100%;min-height:300px;border:0;display:block;background:#c9c2ad;filter:sepia(.25) saturate(.75)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.gallery button{padding:0;border:1px solid #a89c80;overflow:hidden;background:#1a2b21}
+.gallery img{width:100%;height:auto;aspect-ratio:1.2;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .3s}
+.gallery button:hover img{transform:scale(1.08);filter:brightness(1.08)}
+
+.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-block:26px}
+.footer p{color:var(--muted);font-size:.78rem}
+
+dialog{margin:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:26px;width:min(490px,calc(100% - 30px))}
+dialog[open]{animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog::backdrop{background:#050b08d9}
+dialog h2{font-size:52px;margin-bottom:10px}
+dialog p{color:var(--muted);margin-bottom:10px}
+#photo{width:min(760px,calc(100% - 30px));padding:14px}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.lb-nav{display:flex;gap:6px}
+.lb-btn{width:44px;height:44px;border:1px solid var(--line);font-size:20px;line-height:1;transition:border-color .2s}
+.lb-btn:hover{border-color:var(--amber)}
+figure img{width:100%;max-height:66vh;object-fit:contain;background:#0a120e}
+figcaption{padding:10px 0 0;font:500 1.3rem/1.2 var(--serif)}
+
+@media(max-width:1080px){.wrap{width:calc(100% - 54px)}.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.reservation{grid-template-columns:1fr 1fr}.reservation>img{grid-column:1/-1;max-height:300px}}
+@media(max-width:860px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:10px}
+  .brand{font-size:19px;letter-spacing:.1em;gap:8px}.brand svg{width:34px;height:34px}
+  nav{order:3;width:100%;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .nav>.button{min-height:40px;padding:6px 11px;font-size:.68rem;letter-spacing:.08em}
+  .hero{background-position:66% center}
+  .hero::before{background:linear-gradient(90deg,#0a120ef2,#0a120e66),linear-gradient(0deg,#0d1612 0,transparent 24%)}
+  .hero-note{display:none}
+  .story-row{grid-template-columns:1fr}.story-row.flip img{order:0}.story-row img{min-height:240px;max-height:320px}
+  .section{padding-block:56px}.section-head{align-items:flex-start;flex-direction:column}
+  .visit{grid-template-columns:1fr}.visit iframe{min-height:280px}
+}
+@media(max-width:640px){.menu,.reservation{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dish img,.gallery img{transition:none}dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#0d1612"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d9a45b" stroke-width="1.5"/><path d="M19 39h26m-24-5a11 11 0 0 1 22 0H21Zm11-11v-3m-7 25h14" fill="none" stroke="#efc98c" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+<a class="skip" href="#cardapio">Ir para o cardápio</a>
+<div class="demo-bar">Site de amostra criado pela køde. Marca e dados fictícios. <a href="/">Quero um site assim</a></div>
+
+<header class="header" data-sticky><div class="wrap nav">
+  <a class="brand" href="./" aria-label="Casa Âmbar, início"><svg aria-hidden="true"><use href="#marca"/></svg><span>CASA ÂMBAR<small>RESTAURANTE</small></span></a>
+  <nav aria-label="Navegação principal">
+    <a href="#casa">A casa</a>
+    <div data-dropdown class="dd"><a href="#cardapio" data-dropdown-toggle>Cardápio</a><div data-dropdown-menu><a href="#cardapio" data-go="entradas">Entradas</a><a href="#cardapio" data-go="principais">Principais</a><a href="#cardapio" data-go="sobremesas">Sobremesas</a><a href="#cardapio" data-go="bebidas">Bebidas</a></div></div>
+    <a href="#galeria">Galeria</a>
+    <a href="#localizacao">Localização</a>
+  </nav>
+  <a class="button outline" href="#reservas" data-magnetic data-hover>Reservar mesa</a>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-copy">
+    <p class="label">Cozinha brasileira contemporânea</p>
+    <h1 id="hero-title">Um jantar<br><em>sem pressa.</em></h1>
+    <p>Ingredientes da estação, técnica precisa e uma mesa à luz de velas nos Jardins.</p>
+    <a class="button gold" href="#cardapio" data-magnetic data-hover>Explorar cardápio <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="hero-note">VIEIRAS NA MANTEIGA NOISETTE</p>
+</section>
+
+<section id="casa" class="story" aria-label="A casa e a chef">
+  <div class="story-row">
+    <img src="salao.webp" alt="Salão à luz de velas com bancos de veludo verde, mesas de madeira e cadeiras de palhinha" width="502" height="502" loading="lazy">
+    <div class="story-copy" data-reveal><p class="label">A casa</p><h2>Da estação<br>para a mesa.</h2><p>O cardápio muda com os ingredientes que chegam à cozinha. Na Casa Âmbar, cada prato começa pelo que está bom no momento.</p></div>
+  </div>
+  <div class="story-row flip">
+    <img src="chef.webp" alt="A chef Helena Moura finalizando um prato com ervas na cozinha" width="502" height="502" loading="lazy">
+    <div class="story-copy" data-reveal><p class="label">À frente da cozinha</p><h2>Helena Moura</h2><p>A chef da casa combina técnicas francesas com ingredientes brasileiros. Na mesa, aparecem a manteiga tostada, a mandioca e a acidez das frutas da estação.</p></div>
+  </div>
+</section>
+
+<section id="cardapio" class="wrap section" aria-labelledby="menu-title">
+  <div class="section-head" data-reveal><div><p class="label">À la carte</p><h2 id="menu-title">À mesa</h2></div>
+  <div id="filters" class="filters" role="group" aria-label="Categorias do cardápio"><button data-filter="destaques" aria-pressed="true">Destaques</button><button data-filter="entradas" aria-pressed="false">Entradas</button><button data-filter="principais" aria-pressed="false">Principais</button><button data-filter="sobremesas" aria-pressed="false">Sobremesas</button><button data-filter="bebidas" aria-pressed="false">Bebidas</button></div></div>
+  <div class="menu" id="menu"></div><noscript><p>Ative o JavaScript para explorar o cardápio e simular uma reserva.</p></noscript>
+</section>
+
+<section id="reservas" class="reservation" aria-labelledby="reservation-title">
+  <img src="mesa.webp" alt="Duas taças de vinho tinto e uma vela sobre uma mesa posta" width="502" height="502" loading="lazy">
+  <div class="reservation-copy" data-reveal><p class="label">Jantar nos Jardins</p><h2 id="reservation-title">Reserve sua mesa</h2><p>Terça a sábado, das 19h às 23h. Mesas de até seis pessoas.</p><p class="demo">Reserva demonstrativa. Nenhum dado pessoal é solicitado.</p></div>
+  <form id="booking" data-reveal data-reveal-delay="120"><div class="fields">
+    <label>Data<input type="date" id="date" required></label>
+    <label>Pessoas<select id="party"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option><option value="5">5 pessoas</option><option value="6">6 pessoas</option></select></label>
+    <label>Horário<select id="time" required></select></label>
+  </div><p id="booking-summary" class="demo" aria-live="polite"></p><button class="button gold" type="submit" data-magnetic data-hover>Confirmar reserva simulada <span aria-hidden="true">→</span></button></form>
+</section>
+
+<section id="localizacao" class="light">
+  <div class="wrap visit">
+    <div data-reveal><p class="label">Onde estamos</p><h2>Nos Jardins.</h2><p>Jardim Paulista, São Paulo – SP<br>Terça a sábado, das 19h às 23h.</p><a class="button outline" href="https://www.google.com/maps/search/?api=1&amp;query=Jardim+Paulista%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer" data-hover>Abrir no Google Maps <span aria-hidden="true">→</span></a></div>
+    <iframe title="Google Maps: Jardim Paulista, São Paulo" src="https://www.google.com/maps?q=Jardim+Paulista%2C+S%C3%A3o+Paulo&amp;z=14&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div id="galeria" data-reveal data-reveal-delay="120"><p class="label">Galeria</p><h2>Por dentro</h2>
+      <div class="gallery">
+        <button type="button" data-i="0" data-tilt="6" data-glow aria-label="Ampliar foto: o salão da Casa Âmbar"><img src="salao.webp" alt="" width="502" height="502" loading="lazy"></button>
+        <button type="button" data-i="1" data-tilt="6" data-glow aria-label="Ampliar foto: mesa à luz de velas"><img src="mesa.webp" alt="" width="502" height="502" loading="lazy"></button>
+        <button type="button" data-i="2" data-tilt="6" data-glow aria-label="Ampliar foto: vieiras na manteiga noisette"><img src="vieiras.webp" alt="" width="502" height="502" loading="lazy"></button>
+        <button type="button" data-i="3" data-tilt="6" data-glow aria-label="Ampliar foto: finalização na cozinha"><img src="chef.webp" alt="" width="502" height="502" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Casa Âmbar, início"><svg aria-hidden="true" style="width:37px;height:37px"><use href="#marca"/></svg><span>CASA ÂMBAR<small>RESTAURANTE</small></span></a><p>Marca fictícia · Amostra de portfólio criada pela køde</p></footer>
+
+<dialog id="confirmation" aria-labelledby="confirmation-title"><p class="label">Demonstração</p><h2 id="confirmation-title">Mesa selecionada</h2><p id="receipt"></p><p>Nenhuma reserva foi registrada.</p><form method="dialog"><button class="button gold" autofocus>Concluir</button></form></dialog>
+<dialog id="photo" aria-labelledby="photo-caption"><div class="lb-bar"><div class="lb-nav"><button type="button" class="lb-btn" id="lb-prev" aria-label="Foto anterior">←</button><button type="button" class="lb-btn" id="lb-next" aria-label="Próxima foto">→</button></div><form method="dialog"><button class="lb-btn" aria-label="Fechar imagem" autofocus>×</button></form></div><figure><img id="photo-image" alt=""><figcaption id="photo-caption"></figcaption></figure></dialog>
+<p class="sr" id="status" role="status"></p>
+
+<script>
+(function(){
+const dishes=[
+ {name:'Vieiras na manteiga noisette',category:'entradas',photo:'vieiras',alt:'Três vieiras douradas sobre purê de aipo com ervas frescas',description:'Purê de aipo, manteiga tostada e ervas frescas.',price:118},
+ {name:'Magret de pato',category:'principais',photo:'pato',alt:'Fatias rosadas de magret de pato com beterraba e molho de cereja',description:'Pato rosado, beterraba assada e jus de cereja.',price:169},
+ {name:'Chocolate e sal',category:'sobremesas',photo:'chocolate',alt:'Creme de chocolate com lâmina de caramelo e flor de sal',description:'Creme de chocolate 70%, lâmina de caramelo e flor de sal.',price:54},
+ {name:'Tartare de beterraba',category:'entradas',description:'Beterraba assada, coalhada e crocante de mandioca.',price:72},
+ {name:'Arroz de cogumelos',category:'principais',description:'Arroz cremoso, cogumelos da estação e caldo tostado.',price:119},
+ {name:'Abacaxi na brasa',category:'sobremesas',description:'Abacaxi caramelizado, creme de coco e raspas de limão.',price:46},
+ {name:'Espumante brut',category:'bebidas',description:'Taça de espumante da Serra Gaúcha, 120 ml.',price:48},
+ {name:'Tônica de caju',category:'bebidas',description:'Caju, limão e água tônica. Sem álcool.',price:32}
+];
+const catName={entradas:'Entrada',principais:'Principal',sobremesas:'Sobremesa',bebidas:'Bebida'};
+const photos=[
+ {src:'salao.webp',caption:'O salão da Casa Âmbar'},{src:'mesa.webp',caption:'Mesa à luz de velas'},
+ {src:'vieiras.webp',caption:'Vieiras na manteiga noisette'},{src:'chef.webp',caption:'Finalização na cozinha'}
+];
+const $=s=>document.querySelector(s);
+const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const menu=$('#menu'),filters=$('#filters'),form=$('#booking'),day=$('#date'),party=$('#party'),time=$('#time'),summary=$('#booking-summary'),confirmation=$('#confirmation');
+const dateFormat=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'UTC'});
+const saoPaulo=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
+
+// todos os pratos nascem uma vez; o filtro só mostra/esconde (mantém os efeitos de UX ligados)
+menu.innerHTML=dishes.map(d=>`<article class="dish${d.photo?'':' plain'}" data-cat="${d.category}" data-feat="${d.photo?1:0}" data-tilt="4" data-glow data-reveal>
+  ${d.photo?`<div class="ph"><img src="${d.photo}.webp" alt="${d.alt}" width="502" height="502" loading="lazy"></div>`:''}
+  <div class="dish-copy"><span class="cat">${catName[d.category]}</span><h3>${d.name}</h3><p>${d.description}</p><span class="price">${currency.format(d.price)}</span></div></article>`).join('');
+function setFilter(f){
+  filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===f)));
+  let n=0;
+  menu.querySelectorAll('.dish').forEach(c=>{const show=f==='destaques'?c.dataset.feat==='1':c.dataset.cat===f;c.hidden=!show;if(show)n++});
+  $('#status').textContent=`${n} opções no cardápio.`;
+}
+filters.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b)setFilter(b.dataset.filter)});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.go)));
+
+function plusDays(v,n){const d=new Date(v+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function times(){
+  if(!day.value||!day.validity.valid)return [];
+  const wd=new Date(day.value+'T00:00:00Z').getUTCDay();
+  if(wd<2)return [];
+  const o=Number(party.value)>4?['19:00','20:30','21:00']:['19:00','19:30','20:00','20:30','21:00'];
+  return o.filter(h=>new Date(`${day.value}T${h}:00-03:00`)>Date.now());
+}
+function updateSummary(){
+  const people=party.selectedOptions[0].textContent;
+  const date=day.value&&day.validity.valid?dateFormat.format(new Date(day.value+'T00:00:00Z')):'';
+  summary.textContent=time.value?`${people} · ${date} · ${time.value}`:'Escolha uma data de terça a sábado e um horário.';
+}
+function updateTimes(){
+  const prev=time.value,o=times();
+  time.innerHTML='<option value="">Selecione</option>'+o.map(h=>`<option>${h}</option>`).join('');
+  time.value=o.includes(prev)?prev:'';time.disabled=o.length===0;updateSummary();
+}
+day.min=saoPaulo.format(new Date());day.max=plusDays(day.min,60);day.value=day.min;
+for(let o=1;!times().length&&o<=7;o++)day.value=plusDays(day.min,o);
+setFilter('destaques');updateTimes();
+form.addEventListener('change',e=>{if(e.target===time)updateSummary();else updateTimes()});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!times().includes(time.value)){updateTimes();if(time.disabled)day.focus();else form.reportValidity();return}
+  $('#receipt').textContent=summary.textContent;confirmation.showModal();
+});
+
+// galeria com navegação anterior/próxima
+const lb=$('#photo');let cur=0;
+function show(i){
+  cur=(i+photos.length)%photos.length;
+  $('#photo-image').src=photos[cur].src;$('#photo-image').alt=photos[cur].caption;$('#photo-caption').textContent=photos[cur].caption;
+}
+document.querySelector('.gallery').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;show(Number(b.dataset.i));lb.showModal()});
+$('#lb-prev').addEventListener('click',()=>show(cur-1));
+$('#lb-next').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+})();
+</script>
+<script>window.KODE_UX={cursorStyle:'orbit',spotlightStyle:'blinds'}</script>
+<script src="../../js/ux-effects.js" defer></script>
+</body>
+</html>
