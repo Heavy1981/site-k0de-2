@@ -79,7 +79,19 @@
     'opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .2s;cursor:pointer}',
     '.fx-top.show{opacity:1;visibility:visible;transform:none}',
     '.fx-top:hover{background:color-mix(in srgb,var(--fx-accent) 40%,transparent)}',
-    '.fx-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
+    '.fx-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+    // estilos alternativos de cursor: window.KODE_UX = { cursorStyle: 'ring' | 'blob' | 'cross' | 'trail' }
+    '.fx-cs-blob .fx-dot{display:none}',
+    '.fx-cs-blob .fx-ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:color-mix(in srgb,var(--fx-accent) 38%,transparent);mix-blend-mode:multiply}',
+    '.fx-cs-blob .fx-ring.big{width:86px;height:86px;margin:-43px 0 0 -43px;border:0;background:color-mix(in srgb,var(--fx-accent) 24%,transparent)}',
+    '.fx-cs-cross .fx-ring,.fx-cs-cross .fx-ring.big{width:30px;height:30px;margin:-15px 0 0 -15px;border:0;border-radius:0;background:none}',
+    '.fx-cs-cross .fx-ring::before,.fx-cs-cross .fx-ring::after{content:"";position:absolute;background:var(--fx-accent);transition:transform .3s cubic-bezier(.2,.8,.2,1)}',
+    '.fx-cs-cross .fx-ring::before{left:0;right:0;top:50%;height:1.5px;margin-top:-.75px}',
+    '.fx-cs-cross .fx-ring::after{top:0;bottom:0;left:50%;width:1.5px;margin-left:-.75px}',
+    '.fx-cs-cross .fx-ring.big::before,.fx-cs-cross .fx-ring.big::after{transform:rotate(45deg) scale(1.35)}',
+    '.fx-cs-trail .fx-ring{display:none}',
+    '.fx-trail{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:99998;opacity:0;background:var(--fx-accent);transition:opacity .25s}',
+    '.fx-trail.on{opacity:var(--o)}'
   ].join('\n');
   var st = document.createElement('style');
   st.setAttribute('data-fx', '');
@@ -196,21 +208,45 @@
       dot.className = 'fx-dot'; ring.className = 'fx-ring';
       document.body.appendChild(dot); document.body.appendChild(ring);
       root.classList.add('fx-cursor-on');
+      var style = cfg.cursorStyle || 'ring';
+      root.classList.add('fx-cs-' + style);
+      var ease = style === 'blob' ? 0.1 : 0.18;
+      var trail = [];
+      if (style === 'trail') {
+        for (var i = 0; i < 9; i++) {
+          var s = 11 - i, t = document.createElement('div');
+          t.className = 'fx-trail'; t.style.width = t.style.height = s + 'px';
+          t.style.margin = (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px';
+          t.style.setProperty('--o', (0.7 - i * 0.07).toFixed(2));
+          document.body.appendChild(t); trail.push({ el: t, x: 0, y: 0 });
+        }
+      }
       var mx = 0, my = 0, rx = 0, ry = 0, raf = null;
       var loop = function () {
-        rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+        rx += (mx - rx) * ease; ry += (my - ry) * ease;
         ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-        raf = (Math.abs(mx - rx) + Math.abs(my - ry) > 0.1) ? requestAnimationFrame(loop) : null;
+        var moving = Math.abs(mx - rx) + Math.abs(my - ry) > 0.1, px = mx, py = my;
+        trail.forEach(function (t) {
+          t.x += (px - t.x) * 0.34; t.y += (py - t.y) * 0.34;
+          t.el.style.transform = 'translate(' + t.x + 'px,' + t.y + 'px)';
+          if (Math.abs(px - t.x) + Math.abs(py - t.y) > 0.1) moving = true;
+          px = t.x; py = t.y;
+        });
+        raf = moving ? requestAnimationFrame(loop) : null;
       };
       document.addEventListener('mousemove', function (e) {
         mx = e.clientX; my = e.clientY;
         dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
         dot.classList.add('on'); ring.classList.add('on');
+        trail.forEach(function (t) { t.el.classList.add('on'); });
         var hot = e.target.closest && e.target.closest('a,button,[role=button],[data-magnetic],[data-hover],summary,label');
         ring.classList.toggle('big', !!hot);
         if (!raf) raf = requestAnimationFrame(loop);
       }, { passive: true });
-      document.addEventListener('mouseleave', function () { dot.classList.remove('on'); ring.classList.remove('on'); });
+      document.addEventListener('mouseleave', function () {
+        dot.classList.remove('on'); ring.classList.remove('on');
+        trail.forEach(function (t) { t.el.classList.remove('on'); });
+      });
     }
   });
 })();
