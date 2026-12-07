@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Cobre &amp; Navalha — Agende seu horário</title>
+<meta name="description" content="Site de amostra desenvolvido pela køde: barbearia com agendamento online, localização e layout responsivo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0c0a'/%3E%3Cpath d='M9 24 L21 6' stroke='%23c8a064' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M13 24 L23 10' stroke='%23c8a064' stroke-width='1.6' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a09; --bg2:#141110; --card:#1a1613;
+  --line:rgba(255,255,255,.08); --line2:rgba(200,160,100,.35);
+  --gold:#c8a064; --gold2:#e0bd85; --text:#f3ede4; --mut:#a79d90; --dim:#6f665c;
+  --ok:#7fbf8f; --r:14px;
+  --serif:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+svg{display:block}
+.opt .s svg{display:inline-block;vertical-align:-1px}
+
+.demo-bar{background:#000;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--mut);text-align:center;padding:8px 16px}
+.demo-bar a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px;margin-left:6px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(12,10,9,.78);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand small{display:block;font-size:.62rem;letter-spacing:.32em;color:var(--mut);text-transform:uppercase;line-height:1}
+.brand strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.28rem;letter-spacing:.04em;line-height:1.15}
+.menu{display:flex;gap:34px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.menu a{color:var(--mut);transition:color .2s;position:relative;padding:6px 0}
+.menu a:hover,.menu a.on{color:var(--text)}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+.btn-ghost{border:1px solid var(--line2);color:var(--gold2)}
+.btn-ghost:hover{background:rgba(200,160,100,.1)}
+.btn-gold{background:linear-gradient(180deg,#d6b27a,#b88d52);color:#1a1209;box-shadow:0 10px 30px -12px rgba(200,160,100,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(200,160,100,.75)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:0}
+.hero-bg{position:absolute;inset:0;background:url(hero.jpg) 72% 28%/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0a09 0%,rgba(12,10,9,.92) 30%,rgba(12,10,9,.35) 58%,rgba(12,10,9,0) 80%),linear-gradient(180deg,rgba(12,10,9,0) 70%,#0c0a09 100%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,640px);align-items:center;min-height:600px;padding:80px 0}
+.eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;display:flex;gap:12px;flex-wrap:wrap}
+.eyebrow i{font-style:normal;opacity:.5}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,6.4vw,5.1rem);line-height:1.02;margin:22px 0 22px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.hero p.lead{color:var(--mut);max-width:440px;font-size:1.06rem;margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-meta{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.hero-meta b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:500;color:var(--gold2);line-height:1}
+.hero-meta span{font-size:.78rem;color:var(--mut);letter-spacing:.08em}
+
+section{padding:88px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.015em}
+h2::after{content:"";display:block;width:42px;height:2px;background:var(--gold);margin-top:16px}
+.hours-pill{display:flex;gap:14px;align-items:center;color:var(--mut);font-size:.84rem}
+.hours-pill b{display:block;color:var(--text);font-weight:600;font-size:.95rem}
+.ico{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.booking{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid var(--line)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 40px 80px -50px #000}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px}
+.step{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:.8rem}
+.step span.n{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;flex-shrink:0;transition:.25s}
+.step b{display:block;color:var(--mut);font-size:.92rem}
+.step.on span.n,.step.done span.n{background:var(--gold);border-color:var(--gold);color:#1a1209}
+.step.on b,.step.done b{color:var(--text)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1.05fr 1fr;background:var(--bg2);border:1px solid var(--line);border-radius:16px}
+.col{padding:26px 24px;border-right:1px solid var(--line);min-width:0}
+.col:last-child{border-right:0}
+.col h3{display:flex;gap:10px;align-items:center;font-size:.95rem;font-weight:600;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);transition:.2s}
+.opt:hover{border-color:rgba(200,160,100,.5)}
+.opt.sel{border-color:var(--gold);background:rgba(200,160,100,.08)}
+.opt .t{font-size:.9rem;font-weight:600}
+.opt .s{font-size:.8rem;color:var(--mut)}
+.chk{width:22px;height:22px;border-radius:50%;border:1px solid var(--dim);flex-shrink:0;display:grid;place-items:center;transition:.2s}
+.opt.sel .chk{background:var(--gold);border-color:var(--gold)}
+.opt.sel .chk::after{content:"";width:6px;height:10px;border:solid #1a1209;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;color:#1a1209;background:linear-gradient(135deg,#e0bd85,#a97f46);flex-shrink:0}
+.opt .who{display:flex;gap:12px;align-items:center;min-width:0}
+.note{display:flex;gap:10px;font-size:.8rem;color:var(--mut);margin-top:18px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600;font-size:.92rem;text-transform:capitalize}
+.cal-h button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);color:var(--mut);font-size:1.1rem}
+.cal-h button:hover:not([disabled]){color:var(--text);border-color:var(--line2)}
+.cal-h button[disabled]{opacity:.3;cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dw{font-size:.62rem;letter-spacing:.06em;color:var(--dim);padding:6px 0;font-weight:700}
+.cal button{aspect-ratio:1;border-radius:50%;font-size:.84rem;color:var(--text);transition:.15s}
+.cal button:hover:not([disabled]){background:rgba(200,160,100,.18)}
+.cal button[disabled]{color:var(--dim);opacity:.45;cursor:not-allowed}
+.cal button.today{box-shadow:inset 0 0 0 1px var(--line2)}
+.cal button.sel{background:var(--gold);color:#1a1209;font-weight:800}
+.slots-t{font-size:.86rem;font-weight:600;margin:20px 0 10px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:10px 0;border:1px solid var(--line);border-radius:8px;font-size:.86rem;background:var(--card);transition:.15s}
+.slot:hover:not([disabled]){border-color:var(--gold)}
+.slot.sel{background:var(--gold);border-color:var(--gold);color:#1a1209;font-weight:800}
+.slot[disabled]{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.empty{font-size:.84rem;color:var(--dim);padding:6px 0}
+.sum .r{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.sum dt{color:var(--mut)}
+.sum dd{text-align:right;font-weight:600}
+.sum dd.pend{color:var(--dim);font-weight:500}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 16px}
+.total b{font-family:var(--serif);font-size:1.7rem;color:var(--gold2);font-weight:500}
+.field{display:grid;gap:6px;margin-bottom:10px}
+.field label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;font-size:.92rem}
+.field input:focus{outline:none;border-color:var(--gold)}
+.sum .btn{width:100%;justify-content:center;margin-top:6px}
+.safe{display:flex;gap:8px;align-items:center;font-size:.76rem;color:var(--dim);margin-top:12px}
+
+.perks{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:var(--bg2);margin-top:28px}
+.perk{display:flex;gap:16px;padding:26px 24px;border-right:1px solid var(--line)}
+.perk:last-child{border-right:0}
+.perk .ico{width:34px;height:34px;stroke-width:1.3}
+.perk b{display:block;font-size:.95rem;margin-bottom:2px}
+.perk span{font-size:.82rem;color:var(--mut);line-height:1.5;display:block}
+
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.card .av{width:64px;height:64px;font-size:1.5rem;margin-bottom:18px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:1.25rem}
+.card p{color:var(--mut);font-size:.86rem;margin:4px 0 16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:.7rem;letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--mut)}
+.rate{display:flex;align-items:center;gap:6px;font-size:.84rem;color:var(--gold2);font-weight:700;margin-bottom:10px}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{aspect-ratio:1;border-radius:var(--r);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,0) 55%,rgba(12,10,9,.9) 100%);pointer-events:none}
+.tile figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text);font-weight:700}
+
+.loc{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.map{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#12100e;position:relative;min-height:360px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.5) brightness(.95) contrast(.95)}
+.map .tag{position:absolute;left:18px;bottom:18px;background:rgba(12,10,9,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.84rem}
+.info{display:grid;gap:14px;align-content:start}
+.irow{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.irow b{display:block;font-size:.95rem;margin-bottom:2px}
+.irow span{font-size:.86rem;color:var(--mut);display:block}
+.irow .closed{color:var(--dim)}
+
+footer{border-top:1px solid var(--line);background:#080706;padding:56px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:36px}
+footer h4{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;font-weight:700}
+footer li{list-style:none;font-size:.88rem;color:var(--mut);margin-bottom:9px}
+footer li a:hover{color:var(--gold2)}
+footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
+.soc{display:flex;gap:10px;margin-top:20px}
+.soc a{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.soc a:hover{color:var(--gold2);border-color:var(--line2)}
+.soc svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.copy{border-top:1px solid var(--line);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--dim)}
+.copy a{color:var(--gold2)}
+
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:20px}
+.modal.open{display:grid}
+.mbox{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:34px;max-width:440px;width:100%;text-align:center;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.mbox .ok{width:60px;height:60px;border-radius:50%;background:rgba(127,191,143,.15);border:1px solid var(--ok);margin:0 auto 18px;display:grid;place-items:center}
+.mbox .ok svg{width:28px;height:28px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mbox h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin-bottom:8px}
+.mbox p{color:var(--mut);font-size:.92rem;margin-bottom:6px}
+.mbox .demo{font-size:.78rem;color:var(--dim);margin:14px 0 22px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1100px){
+  .cols{grid-template-columns:1fr 1fr}
+  .col:nth-child(2){border-right:0}
+  .col:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .perks{grid-template-columns:1fr 1fr}
+  .perk:nth-child(2){border-right:0}
+  .perk:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .team,.gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .menu{position:fixed;inset:auto 0 auto 0;top:112px;background:rgba(12,10,9,.97);flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .3s;z-index:40;visibility:hidden}
+  .menu.open{transform:none;visibility:visible}
+  .menu a{padding:16px 0;border-bottom:1px solid var(--line)}
+  .burger{display:flex}
+  .nav>.btn{display:none}
+  .hero-grid{grid-template-columns:1fr;padding:300px 0 48px;min-height:0}
+  .hero-bg{inset:0 0 auto 0;height:380px;background-position:78% 25%}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(12,10,9,0) 40%,#0c0a09 100%)}
+  .steps{grid-template-columns:1fr 1fr;gap:16px}
+  .loc{grid-template-columns:1fr}
+  .map{min-height:300px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .panel{padding:18px}
+  .cols{grid-template-columns:1fr}
+  .col{border-right:0!important;border-bottom:1px solid var(--line)}
+  .col:last-child{border-bottom:0}
+  .perks{grid-template-columns:1fr}
+  .perk{border-right:0!important;border-bottom:1px solid var(--line)}
+  .perk:last-child{border-bottom:0}
+  .team{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr}
+  .hero-meta{gap:24px}
+  .brand strong{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Site de amostra criado pela køde. Marca e dados fictícios. <a href="/">Quero um site assim</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Barbearia Cobre e Navalha">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" stroke="#c8a064" stroke-opacity=".5"/>
+        <path d="M13 29 L27 9" stroke="#c8a064" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 31 L29 15" stroke="#c8a064" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+        <circle cx="13" cy="29" r="2.6" fill="#0c0a09" stroke="#c8a064" stroke-width="1.6"/>
+      </svg>
+      <span><small>Barbearia</small><strong>Cobre &amp; Navalha</strong></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#barbeiros">Barbeiros</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#local">Local</a>
+    </nav>
+    <a href="#agendar" class="btn btn-ghost">Agendar
+      <svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Estilo <i>•</i> Confiança <i>•</i> Atitude</div>
+      <h1>Seu estilo,<br><em>nossa paixão.</em></h1>
+      <p class="lead">Corte, barba e cuidado de verdade, com hora marcada. Escolha o serviço, o barbeiro e o melhor horário em menos de um minuto.</p>
+      <div class="hero-cta">
+        <a href="#agendar" class="btn btn-gold">Agendar agora
+          <svg class="ico" style="width:18px;height:18px;stroke:#1a1209" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        </a>
+        <a href="#local" class="btn btn-ghost">Como chegar</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>12 anos</b><span>de tradição</span></div>
+        <div><b>4,9</b><span>nota média</span></div>
+        <div><b>+8 mil</b><span>cortes por ano</span></div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="booking" id="agendar">
+  <div class="wrap">
+    <div class="panel reveal">
+      <div class="head" style="margin-bottom:28px">
+        <h2>Agende seu horário</h2>
+        <div class="hours-pill">
+          <svg class="ico" style="width:34px;height:34px;stroke-width:1.3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div>Atendimento<b>Seg a Sáb: 09h às 20h</b></div>
+        </div>
+      </div>
+
+      <ol class="steps" style="list-style:none">
+        <li class="step on" data-s="1"><span class="n">1</span><div><b>Serviço</b>Escolha o serviço</div></li>
+        <li class="step" data-s="2"><span class="n">2</span><div><b>Barbeiro</b>Escolha o profissional</div></li>
+        <li class="step" data-s="3"><span class="n">3</span><div><b>Data e hora</b>Selecione o horário</div></li>
+        <li class="step" data-s="4"><span class="n">4</span><div><b>Confirmar</b>Revise e confirme</div></li>
+      </ol>
+
+      <div class="cols">
+        <div class="col">
+          <h3><svg class="ico" viewBox="0 0 24 24"><path d="M6 20 16 4M10 20 18 8"/><circle cx="6" cy="20" r="1.6"/></svg>Escolha o serviço</h3>
+          <div class="opts" id="svc"></div>
+          <div class="note"><svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Todos os serviços incluem toalha quente e finalização.</span></div>
+        </div>
+        <div class="col">
+          <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Escolha o barbeiro</h3>
+          <div class="opts" id="brb"></div>
+        </div>
+        <div class="col">
+          <h3><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Escolha a data</h3>
+          <div class="cal-h"><button id="prev" aria-label="Mês anterior">&#8249;</button><span id="mlabel"></span><button id="next" aria-label="Próximo mês">&#8250;</button></div>
+          <div class="cal" id="cal"></div>
+          <div class="slots-t">Escolha o horário</div>
+          <div class="slots" id="slots"></div>
+        </div>
+        <div class="col sum">
+          <h3><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Resumo do agendamento</h3>
+          <dl>
+            <div class="r"><dt>Serviço</dt><dd id="sSvc" class="pend">Não escolhido</dd></div>
+            <div class="r"><dt>Barbeiro</dt><dd id="sBrb" class="pend">Não escolhido</dd></div>
+            <div class="r"><dt>Data</dt><dd id="sDate" class="pend">Não escolhida</dd></div>
+            <div class="r"><dt>Horário</dt><dd id="sTime" class="pend">Não escolhido</dd></div>
+            <div class="r"><dt>Duração</dt><dd id="sDur" class="pend">-</dd></div>
+          </dl>
+          <div class="total"><span>Total</span><b id="sTot">R$ 0,00</b></div>
+          <div class="field"><label for="nm">Seu nome</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+          <div class="field"><label for="ph">WhatsApp</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+          <button class="btn btn-gold" id="go" disabled>Confirmar agendamento</button>
+          <div class="safe"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seus dados estão seguros conosco.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="perks reveal">
+      <div class="perk"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M12 13v3l2 1"/></svg><div><b>Agendamento rápido</b><span>Marque seu horário em poucos cliques.</span></div></div>
+      <div class="perk"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-1 7 4-2 4 2-1-7M10 9l2 2 3-3"/></svg><div><b>Profissionais qualificados</b><span>Barbeiros experientes para um resultado impecável.</span></div></div>
+      <div class="perk"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM12 15v5M8 20h8"/></svg><div><b>Ambiente premium</b><span>Conforto e qualidade que você merece.</span></div></div>
+      <div class="perk"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 11h18M7 15h3"/></svg><div><b>Pagamento facilitado</b><span>Pix, cartão e dinheiro na hora do atendimento.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="barbeiros">
+  <div class="wrap">
+    <div class="head reveal"><h2>Nossos barbeiros</h2><a href="#agendar" class="btn btn-ghost">Agendar com um deles</a></div>
+    <div class="team reveal" id="team"></div>
+  </div>
+</section>
+
+<section id="galeria" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><h2>O que fazemos de melhor</h2></div>
+    <div class="gal reveal">
+      <figure class="tile"><img src="degrade.jpg" alt="Corte degradê na máquina" loading="lazy" width="800" height="800"><figcaption>Degradê</figcaption></figure>
+      <figure class="tile"><img src="barba.jpg" alt="Barba na navalha" loading="lazy" width="800" height="800"><figcaption>Barba</figcaption></figure>
+      <figure class="tile"><img src="classico.jpg" alt="Corte clássico com tesoura e pente" loading="lazy" width="800" height="800"><figcaption>Clássico</figcaption></figure>
+      <figure class="tile"><img src="sobrancelha.jpg" alt="Acabamento de sobrancelha" loading="lazy" width="800" height="800"><figcaption>Sobrancelha</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="local" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><h2>Onde estamos</h2></div>
+    <div class="loc reveal">
+      <div class="map">
+        <iframe title="Mapa do Google com a localização da barbearia" src="https://www.google.com/maps?q=Avenida+Paulista+1000,+S%C3%A3o+Paulo,+SP&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="tag"><b>Cobre &amp; Navalha</b><br><span style="color:var(--mut)">Avenida Paulista, 1000, Bela Vista</span></div>
+      </div>
+      <div class="info">
+        <div class="irow"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Endereço</b><span>Avenida Paulista, 1000, Bela Vista<br>São Paulo, SP, 01310-100</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Paulista+1000+S%C3%A3o+Paulo" target="_blank" rel="noopener" style="color:var(--gold2);font-size:.84rem;font-weight:700;display:inline-block;margin-top:8px">Abrir no Google Maps &rarr;</a></div></div>
+        <div class="irow"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horário de funcionamento</b><span>Segunda a sexta: 09h às 20h</span><span>Sábado: 09h às 18h</span><span class="closed">Domingo: fechado</span></div></div>
+        <div class="irow"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>Contato</b><span>(11) 99999-9999</span><span>contato@cobrenavalha.com.br</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#inicio" class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" stroke="#c8a064" stroke-opacity=".5"/><path d="M13 29 L27 9" stroke="#c8a064" stroke-width="2.6" stroke-linecap="round"/><path d="M18 31 L29 15" stroke="#c8a064" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="13" cy="29" r="2.6" fill="#0c0a09" stroke="#c8a064" stroke-width="1.6"/></svg><span><small>Barbearia</small><strong>Cobre &amp; Navalha</strong></span></a>
+        <p>Mais que um corte, uma experiência. Estilo, atitude e qualidade em cada detalhe.</p>
+        <div class="soc">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19L4 20Z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#agendar">Agendar</a></li><li><a href="#barbeiros">Barbeiros</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#local">Local</a></li></ul></div>
+      <div><h4>Serviços</h4><ul><li>Corte de cabelo</li><li>Barba</li><li>Corte + Barba</li><li>Sobrancelha</li></ul></div>
+      <div><h4>Contato</h4><ul><li>(11) 99999-9999</li><li>contato@cobrenavalha.com.br</li><li>Avenida Paulista, 1000<br>São Paulo, SP</li></ul></div>
+    </div>
+    <div class="copy"><span>&copy; 2026 Barbearia Cobre &amp; Navalha. Marca fictícia.</span><span>Site de amostra desenvolvido pela <a href="/">køde Soluções em Tecnologia</a></span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
+    <h3 id="mt">Horário reservado</h3>
+    <p id="mtxt"></p>
+    <p class="demo">Este é um site de amostra: nenhum dado foi enviado ou armazenado.</p>
+    <button class="btn btn-gold" id="mclose" style="justify-content:center;width:100%">Fechar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SERVICES=[
+    {id:'corte',n:'Corte de cabelo',p:50,d:45},
+    {id:'barba',n:'Barba',p:40,d:30},
+    {id:'combo',n:'Corte + Barba',p:80,d:75},
+    {id:'sobr',n:'Sobrancelha',p:20,d:15},
+    {id:'full',n:'Corte + Barba + Sobrancelha',p:100,d:90}
+  ];
+  var BARBERS=[
+    {id:'lucas',n:'Lucas Ferreira',r:'4,9',esp:['Degradê','Clássico'],bio:'8 anos de experiência'},
+    {id:'gabriel',n:'Gabriel Santos',r:'4,8',esp:['Barba','Navalha'],bio:'Especialista em barba'},
+    {id:'rafael',n:'Rafael Lima',r:'4,9',esp:['Social','Sobrancelha'],bio:'Cortes sociais e acabamento'},
+    {id:'matheus',n:'Matheus Alves',r:'4,7',esp:['Moderno','Colorimetria'],bio:'Tendências e estilo'}
+  ];
+  var st={svc:null,brb:null,date:null,time:null};
+  var today=new Date();today.setHours(0,0,0,0);
+  var view=new Date(today.getFullYear(),today.getMonth(),1);
+  var MONTHS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var DW=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+  var $=function(i){return document.getElementById(i)};
+  var money=function(v){return 'R$ '+v.toFixed(2).replace('.',',')};
+  var pad=function(n){return String(n).padStart(2,'0')};
+  var star='<svg width="13" height="13" viewBox="0 0 24 24" fill="#c8a064"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.5L5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
+  function initials(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('')}
+
+  function renderSvc(){
+    $('svc').innerHTML=SERVICES.map(function(s){
+      return '<button class="opt'+(st.svc&&st.svc.id===s.id?' sel':'')+'" data-id="'+s.id+'"><span><span class="t">'+s.n+'</span><br><span class="s">'+money(s.p)+' &middot; '+s.d+' min</span></span><span class="chk"></span></button>';
+    }).join('');
+  }
+  function renderBrb(){
+    $('brb').innerHTML=BARBERS.map(function(b){
+      return '<button class="opt'+(st.brb&&st.brb.id===b.id?' sel':'')+'" data-id="'+b.id+'"><span class="who"><span class="av">'+initials(b.n)+'</span><span><span class="t">'+b.n+'</span><br><span class="s">'+star+' '+b.r+'</span></span></span><span class="chk"></span></button>';
+    }).join('');
+  }
+  function renderTeam(){
+    $('team').innerHTML=BARBERS.map(function(b){
+      return '<article class="card"><div class="av">'+initials(b.n)+'</div><div class="rate">'+star+' '+b.r+'</div><h3>'+b.n+'</h3><p>'+b.bio+'</p><div class="tags">'+b.esp.map(function(e){return '<span>'+e+'</span>'}).join('')+'</div></article>';
+    }).join('');
+  }
+
+  function renderCal(){
+    $('mlabel').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
+    var first=new Date(view.getFullYear(),view.getMonth(),1);
+    var days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    var h=DW.map(function(d){return '<div class="dw">'+d+'</div>'}).join('');
+    for(var i=0;i<first.getDay();i++)h+='<span></span>';
+    for(var n=1;n<=days;n++){
+      var d=new Date(view.getFullYear(),view.getMonth(),n);
+      var off=d<today||d.getDay()===0;
+      var cls=(d.getTime()===today.getTime()?' today':'')+(st.date&&d.getTime()===st.date.getTime()?' sel':'');
+      h+='<button class="'+cls.trim()+'" data-t="'+d.getTime()+'"'+(off?' disabled':'')+'>'+n+'</button>';
+    }
+    $('cal').innerHTML=h;
+    $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  }
+
+  function seed(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function renderSlots(){
+    var box=$('slots');
+    if(!st.date){box.innerHTML='<p class="empty" style="grid-column:1/-1">Selecione uma data.</p>';return}
+    var last=st.date.getDay()===6?17:19, now=new Date(), h='';
+    for(var hr=9;hr<=last;hr++){
+      var label=pad(hr)+':00';
+      var taken=(seed(st.date.getTime()+(st.brb?st.brb.id:'x')+hr)%100)<32;
+      if(st.date.getTime()===today.getTime()&&hr<=now.getHours())taken=true;
+      h+='<button class="slot'+(st.time===label?' sel':'')+'" data-h="'+label+'"'+(taken?' disabled':'')+'>'+label+'</button>';
+    }
+    box.innerHTML=h;
+  }
+
+  function fmtDate(d){return pad(d.getDate())+' de '+MONTHS[d.getMonth()]+' de '+d.getFullYear()}
+  function setText(id,val,fb){var e=$(id);e.textContent=val||fb;e.classList.toggle('pend',!val)}
+  function phoneOk(v){return v.replace(/\D/g,'').length>=10}
+  function validate(){
+    $('go').disabled=!(st.svc&&st.brb&&st.date&&st.time&&$('nm').value.trim().length>1&&phoneOk($('ph').value));
+  }
+  function renderSum(){
+    setText('sSvc',st.svc&&st.svc.n,'Não escolhido');
+    setText('sBrb',st.brb&&st.brb.n,'Não escolhido');
+    setText('sDate',st.date&&fmtDate(st.date),'Não escolhida');
+    setText('sTime',st.time,'Não escolhido');
+    setText('sDur',st.svc&&(st.svc.d+' min'),'-');
+    $('sTot').textContent=money(st.svc?st.svc.p:0);
+    var step=!st.svc?1:!st.brb?2:!(st.date&&st.time)?3:4;
+    document.querySelectorAll('.step').forEach(function(el){
+      var n=+el.dataset.s;
+      el.classList.toggle('on',n===step);
+      el.classList.toggle('done',n<step);
+    });
+    validate();
+  }
+
+  $('svc').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    st.svc=SERVICES.filter(function(s){return s.id===b.dataset.id})[0];
+    renderSvc();renderSum();
+  });
+  $('brb').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    st.brb=BARBERS.filter(function(s){return s.id===b.dataset.id})[0];
+    st.time=null;renderBrb();renderSlots();renderSum();
+  });
+  $('cal').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.disabled)return;
+    st.date=new Date(+b.dataset.t);st.time=null;
+    renderCal();renderSlots();renderSum();
+  });
+  $('slots').addEventListener('click',function(e){
+    var b=e.target.closest('.slot');if(!b||b.disabled)return;
+    st.time=b.dataset.h;renderSlots();renderSum();
+  });
+  $('prev').addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()});
+  $('next').addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()});
+  $('nm').addEventListener('input',validate);
+  $('ph').addEventListener('input',function(e){
+    var v=e.target.value.replace(/\D/g,'').slice(0,11);
+    if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,v.length-4)+'-'+v.slice(-4);
+    else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);
+    e.target.value=v;validate();
+  });
+  $('go').addEventListener('click',function(){
+    var first=$('nm').value.trim().split(' ')[0];
+    $('mtxt').textContent=first+', seu horário com '+st.brb.n+' está reservado para '+fmtDate(st.date)+' às '+st.time+' ('+st.svc.n+', '+money(st.svc.p)+').';
+    $('modal').classList.add('open');$('mclose').focus();
+  });
+  function closeModal(){$('modal').classList.remove('open')}
+  $('mclose').addEventListener('click',closeModal);
+  $('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+  var burger=$('burger'),menu=$('menu');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    var links={};menu.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===x.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(k){var s=document.getElementById(k);if(s)so.observe(s)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+
+  renderSvc();renderBrb();renderTeam();renderCal();renderSlots();renderSum();
+})();
+</script>
+</body>
+</html>

@@ -508,6 +508,22 @@ footer{background:rgba(2,4,8,.55)!important}
   box-shadow:var(--glass-hi),0 0 24px -4px rgba(37,211,102,.75),0 10px 30px -12px rgba(0,0,0,.8)!important;
 }
 #waFloat:hover{background:linear-gradient(180deg,rgba(120,240,170,.24),rgba(37,211,102,.1)),rgba(37,211,102,.36)!important;box-shadow:var(--glass-hi),0 0 32px -2px rgba(37,211,102,.9)!important}
+
+/* Portfólio: amostras */
+.amostras{padding:5rem 0;position:relative}
+.amostras .container{text-align:center}
+.amostra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,420px));justify-content:center;gap:1.5rem;margin-top:2.5rem;text-align:left}
+.amostra-card{display:block;border-radius:20px;overflow:hidden;border:1px solid rgba(184,200,216,.16);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(10,22,40,.38);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-hi),0 20px 50px -24px rgba(0,0,0,.8);transition:transform .3s,border-color .3s,box-shadow .3s;text-decoration:none;color:inherit}
+.amostra-card:hover{transform:translateY(-6px);border-color:rgba(75,123,255,.55);box-shadow:var(--glass-hi),0 0 30px -8px rgba(75,123,255,.6),0 26px 60px -24px rgba(0,0,0,.9)}
+.amostra-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.amostra-body{padding:1.25rem 1.4rem 1.5rem}
+.amostra-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8FAEFF;border:1px solid rgba(75,123,255,.4);border-radius:999px;padding:.25rem .7rem;margin-bottom:.8rem}
+.amostra-body h3{font-size:1.25rem;color:#fff;margin-bottom:.4rem}
+.amostra-body p{font-size:.9rem;color:#8899aa;line-height:1.65;margin-bottom:1rem}
+.amostra-feats{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.amostra-feats span{font-size:.72rem;color:#b8c8d8;border:1px solid rgba(184,200,216,.18);border-radius:999px;padding:.2rem .65rem}
+.amostra-cta{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.88rem;color:#fff}
+.amostra-note{margin-top:1.75rem;font-size:.8rem;color:#667788;text-align:center}
 </style>
 </head>
 <body>
@@ -584,7 +600,28 @@ footer{background:rgba(2,4,8,.55)!important}
 </section>
 
 <!-- TRUSTED BY -->
-<section class="trusted" id="portfolio">
+<section class="amostras" id="portfolio">
+  <div class="container">
+    <div class="section-badge reveal"><span class="badge-dot"></span> Portfólio · Amostras</div>
+    <h2 class="section-heading reveal">Veja como pode ficar <span class="text-gradient">o seu site</span></h2>
+    <p class="section-sub reveal">Sites de amostra criados pela køde, funcionando de verdade. Abra, clique e teste o agendamento como o seu cliente faria.</p>
+    <div class="amostra-grid">
+      <a class="amostra-card reveal" href="/amostras/barbearia/" target="_blank" rel="noopener">
+        <img src="/amostras/barbearia/hero.jpg" alt="Amostra de site para barbearia com agendamento online" loading="lazy" width="1536" height="1024">
+        <div class="amostra-body">
+          <span class="amostra-tag">Amostra · Barbearia</span>
+          <h3>Barbearia Cobre &amp; Navalha</h3>
+          <p>Site com agendamento online em quatro passos, equipe, galeria de serviços e localização com mapa. Marca fictícia.</p>
+          <div class="amostra-feats"><span>Agendamento</span><span>Localização</span><span>Responsivo</span></div>
+          <span class="amostra-cta">Ver site ao vivo &rarr;</span>
+        </div>
+      </a>
+    </div>
+    <p class="amostra-note reveal">Mais amostras em breve. Quer um site assim para o seu negócio? Fale com a gente pelo WhatsApp.</p>
+  </div>
+</section>
+
+<section class="trusted" id="clientes">
   <p class="trusted-label">// Negócios que já têm seu site entregue pela køde</p>
   <div class="marquee-wrap">
     <div class="marquee-fade-l"></div>

@@ -22,6 +22,14 @@
       "use": "@vercel/static"
     },
     {
+      "src": "amostras/**/*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "amostras/**/*.jpg",
+      "use": "@vercel/static"
+    },
+    {
       "src": "blog/**/*.html",
       "use": "@vercel/static"
     },
@@ -89,6 +97,14 @@
     {
       "src": "/blog/admin",
       "dest": "/blog/admin/index.html"
+    },
+    {
+      "src": "/amostras/barbearia/(.*.jpg)",
+      "dest": "/amostras/barbearia/$1"
+    },
+    {
+      "src": "/amostras/barbearia/?",
+      "dest": "/amostras/barbearia/index.html"
     },
     {
       "src": "/blog",
