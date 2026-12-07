@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio Alva | Estética facial e corporal</title>
+<meta name="description" content="Amostra de site criada pela køde: estúdio fictício de estética facial e corporal em Moema, São Paulo, com agendamento online e localização.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f5ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23393e2c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f8f5ee'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f5ee; --paper2:#ede7db; --card:#fffdf8; --sage:#e8eade;
+  --ink:#292b21; --olive:#393e2c; --olive2:#505840; --rust:#895440; --rust2:#6f402f;
+  --muted:#5e5e51; --line:#d6d0c2; --line2:#959382;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+  --fx-accent:var(--rust); --fx-nav-bg:rgba(248,245,238,.86);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none}
+svg{display:block}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+.skip{position:fixed;top:12px;left:12px;z-index:200;background:#fff;padding:10px 14px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+.demo-bar{background:var(--olive);color:#e9e6d8;font-size:.78rem;text-align:center;padding:8px 16px}
+.demo-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px;margin-left:6px;font-weight:600}
+
+header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.brand{display:inline-block;font:52px/.66 var(--serif);letter-spacing:-.025em;padding-block:8px}
+.brand small{display:block;font:700 8px/1.1 var(--sans);letter-spacing:.3em;margin-bottom:5px}
+.brand span{color:var(--rust)}
+.menu{display:flex;align-items:center;gap:34px;font-size:.9rem}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.menu .dd{display:flex;align-items:center}
+[data-dropdown-menu]{border:1px solid var(--line)!important;box-shadow:0 22px 40px -24px rgba(41,43,33,.45)!important;background:var(--paper)!important}
+[data-dropdown-menu] a{font-size:.88rem!important;padding:10px 14px!important}
+[data-dropdown-menu] a::after{display:none}
+[data-dropdown-menu] a:hover,[data-dropdown-menu] a:focus-visible{background:var(--paper2)!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:11px 22px;border:1px solid transparent;font-size:.88rem;font-weight:700;line-height:1.2;letter-spacing:.01em;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn-primary{background:var(--olive);color:#fffdf7}
+.btn-primary:hover{background:var(--olive2)}
+.btn-outline{border-color:var(--line2)}
+.btn-outline:hover{background:var(--paper2)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.label{color:var(--rust);font-size:.72rem;letter-spacing:.18em;font-weight:700;text-transform:uppercase;margin-bottom:14px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.98;margin:0}
+h1{font-size:clamp(3.6rem,7.4vw,7rem);letter-spacing:-.025em}
+h1 em{color:var(--rust);white-space:nowrap}
+h2{font-size:clamp(2.7rem,5vw,4.6rem);letter-spacing:-.015em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--paper2);border-bottom:1px solid var(--line)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(237,231,219,.96) 0%,rgba(237,231,219,.82) 28%,rgba(237,231,219,0) 58%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,560px);align-items:center;min-height:640px;padding:80px 0}
+.hero p.lead{max-width:380px;color:var(--muted);margin:26px 0 30px;font-size:1.06rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:38px;font-size:.84rem;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:600}
+
+/* sections */
+.section{padding-top:100px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.intro>p{max-width:300px;color:var(--muted)}
+.treatments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.treatment{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);transition:box-shadow .3s}
+.treatment:hover{box-shadow:0 30px 50px -34px rgba(41,43,33,.5)}
+.treatment .ph{overflow:hidden;background:var(--paper2)}
+.treatment img{display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:center 30%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.treatment:hover img{transform:scale(1.04)}
+.tc{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:22px}
+.meta{width:100%;display:flex;justify-content:space-between;color:var(--rust);font-size:.82rem;font-weight:700;margin-bottom:12px}
+.treatment h3{font-size:clamp(2rem,3vw,2.7rem)}
+.treatment p{color:var(--muted);margin:10px 0 18px}
+.treatment .go{display:inline-flex;align-items:center;gap:10px;font-size:.88rem;font-weight:700;margin-top:auto;min-height:40px}
+.treatment .go:hover{color:var(--rust)}
+
+/* agenda */
+.band{margin-top:100px;background:var(--sage);padding-block:72px}
+.band-grid,.studio{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,76px)}
+.band-grid>div>p:not(.label){color:var(--muted);margin-top:14px}
+.band-grid .demo{font-size:.82rem}
+#booking{background:var(--card);border:1px solid #c9cbbd;padding:clamp(18px,3vw,32px)}
+.fields{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.fields label,legend{font-size:.86rem;font-weight:700}
+.fields select,.fields input{display:block;margin-top:6px;min-width:0;width:100%;min-height:46px;background:var(--paper);border:1px solid var(--line2);border-radius:0;padding:8px 10px}
+fieldset{border:0;min-width:0;margin-top:24px}
+legend{padding:0;margin-bottom:8px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{position:relative;cursor:pointer;min-width:64px;padding:9px 12px;text-align:center;border:1px solid var(--line2);font-size:.84rem;transition:background .15s,color .15s,transform .15s}
+.slot:hover{background:var(--paper2)}
+.slot:active{transform:scale(.96)}
+.slot:has(input:checked){background:var(--olive);color:#fff;border-color:var(--olive)}
+.slot:focus-within{outline:2px solid var(--rust);outline-offset:3px}
+.slot input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.slots p{color:var(--muted);margin:0}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+#summary{font-size:.88rem;font-weight:700}
+
+/* estudio */
+.studio-copy{color:var(--muted);margin-bottom:22px}
+details{border-top:1px solid var(--line);padding-block:14px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--rust);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+
+/* local */
+.location{display:grid;grid-template-columns:.85fr 1.15fr}
+.loc-copy{background:var(--paper2);padding:clamp(28px,5vw,64px)}
+.loc-copy p:not(.label){color:var(--muted);margin:14px 0 24px}
+.location iframe{display:block;width:100%;height:100%;min-height:360px;border:0;background:var(--sage);filter:sepia(.18) saturate(.8)}
+
+footer{margin-top:80px;border-top:1px solid var(--line)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:26px}
+.foot p{font-size:.82rem;color:var(--muted)}
+
+dialog{margin:auto;max-width:min(460px,calc(100% - 32px));border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:28px}
+dialog h2{font-size:3rem;margin-bottom:12px}
+dialog p{color:var(--muted);margin-bottom:10px}
+dialog::backdrop{background:rgba(41,43,33,.55)}
+
+/* botão voltar ao topo no tema claro */
+.fx-top{color:var(--paper)!important;background:var(--olive)!important;border-color:var(--olive)!important}
+.fx-top:hover{background:var(--rust)!important}
+
+@media(max-width:1050px){.wrap{width:calc(100% - 48px)}}
+@media(max-width:860px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{height:auto;flex-wrap:wrap;gap:6px 14px;padding-block:10px}
+  .brand{font-size:44px}
+  .menu{order:3;width:100%;justify-content:space-between;gap:10px;font-size:.84rem}
+  .nav>.btn{min-height:42px;padding:8px 16px}
+  .hero::after{display:none}
+  .hero-img{position:relative;height:340px;object-position:80% 32%}
+  .hero-grid{min-height:0;padding:34px 0 46px}
+  .hero{background:var(--paper)}
+  .section{padding-top:64px}
+  .intro{display:block}.intro>p{margin-top:10px}
+  .treatments,.band-grid,.studio,.location{grid-template-columns:1fr}
+  .treatment img{aspect-ratio:4/3.4}
+  .band{margin-top:64px;padding-block:44px}
+  footer{margin-top:48px}
+}
+@media(max-width:480px){.fields,.bottom{display:grid;grid-template-columns:1fr}.foot{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.treatment img{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="demo-bar">Site de amostra criado pela køde. Marca e dados fictícios. <a href="/">Quero um site assim</a></div>
+
+<header data-sticky>
+<div class="wrap nav">
+  <a class="brand" href="./" aria-label="Estúdio Alva, início"><small>ESTÚDIO</small>alva<span>.</span></a>
+  <nav class="menu" aria-label="Menu principal">
+    <div data-dropdown class="dd"><a href="#cuidados" data-dropdown-toggle>Cuidados</a><div data-dropdown-menu><a href="#cuidados" data-treatment="limpeza">Limpeza de pele</a><a href="#cuidados" data-treatment="hidratacao">Hidratação facial</a><a href="#cuidados" data-treatment="massagem">Massagem relaxante</a></div></div>
+    <a href="#estudio">O estúdio</a>
+    <a href="#localizacao">Localização</a>
+  </nav>
+  <a class="btn btn-outline" href="#agenda" data-magnetic data-hover>Agendar <span aria-hidden="true">→</span></a>
+</div>
+</header>
+
+<main id="conteudo">
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-img" src="hero.webp" alt="Profissional aplica uma massagem facial em cliente reclinada, em uma sala com paredes de cal e luz natural" width="1672" height="941" fetchpriority="high">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label">Estética facial e corporal</p>
+      <h1 id="hero-title">Cuidado para <em>a sua pele.</em></h1>
+      <p class="lead">Limpeza de pele, hidratação facial e massagem em um estúdio tranquilo em Moema.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#agenda" data-magnetic data-hover>Escolher horário <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="#cuidados" data-hover>Ver os cuidados</a>
+      </div>
+      <div class="facts"><span><b>Terça a sábado</b> · 9h às 19h</span><span><b>Moema</b> · São Paulo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="cuidados" aria-labelledby="cuidados-title">
+  <div class="intro" data-reveal><div><p class="label">O menu do estúdio</p><h2 id="cuidados-title">Encontre seu cuidado</h2></div><p>Veja o que cada sessão inclui e escolha um horário no seu ritmo.</p></div>
+  <div class="treatments">
+    <article class="treatment" data-tilt="4" data-glow data-reveal><div class="ph"><img src="limpeza.webp" alt="Profissional limpando o rosto da cliente com um disco de algodão" width="441" height="900" loading="lazy"></div><div class="tc"><div class="meta"><span>60 min</span><span>R$ 160</span></div><h3>Limpeza de pele</h3><p>Higienização, esfoliação suave e máscara de acordo com a avaliação da pele.</p><a class="go" href="#agenda" data-treatment="limpeza">Agendar limpeza <span aria-hidden="true">→</span></a></div></article>
+    <article class="treatment" data-tilt="4" data-glow data-reveal data-reveal-delay="110"><div class="ph"><img src="hidratacao.webp" alt="Massagem facial com movimentos suaves nas têmporas" width="441" height="900" loading="lazy"></div><div class="tc"><div class="meta"><span>45 min</span><span>R$ 130</span></div><h3>Hidratação facial</h3><p>Máscara hidratante, massagem facial e orientação para o cuidado em casa.</p><a class="go" href="#agenda" data-treatment="hidratacao">Agendar hidratação <span aria-hidden="true">→</span></a></div></article>
+    <article class="treatment" data-tilt="4" data-glow data-reveal data-reveal-delay="220"><div class="ph"><img src="massagem.webp" alt="Massagem no pescoço e nos ombros da cliente" width="441" height="900" loading="lazy"></div><div class="tc"><div class="meta"><span>60 min</span><span>R$ 180</span></div><h3>Massagem relaxante</h3><p>Uma sessão corporal com pressão ajustada ao seu conforto.</p><a class="go" href="#agenda" data-treatment="massagem">Agendar massagem <span aria-hidden="true">→</span></a></div></article>
+  </div>
+</section>
+
+<section class="band" id="agenda" aria-labelledby="agenda-title">
+<div class="wrap band-grid">
+  <div data-reveal><p class="label">Agenda online</p><h2 id="agenda-title">Escolha seu horário</h2><p>Atendimentos de terça a sábado, das 9h às 19h.</p><p class="demo">Demonstração de portfólio. A confirmação é simulada.</p></div>
+  <form id="booking" data-reveal data-reveal-delay="120">
+    <div class="fields">
+      <label for="treatment">Cuidado<select id="treatment" name="treatment" required><option value="limpeza" data-duration="60" data-price="160">Limpeza de pele</option><option value="hidratacao" data-duration="45" data-price="130">Hidratação facial</option><option value="massagem" data-duration="60" data-price="180">Massagem relaxante</option></select></label>
+      <label for="date">Data<input id="date" name="date" type="date" required></label>
+    </div>
+    <fieldset><legend>Horários disponíveis</legend><div id="slots" class="slots"></div></fieldset>
+    <div class="bottom"><p id="summary" aria-live="polite"></p><button type="submit" class="btn btn-primary" data-magnetic data-hover>Confirmar horário <span aria-hidden="true">→</span></button></div>
+    <noscript><p>Ative o JavaScript para experimentar o agendamento.</p></noscript>
+  </form>
+</div>
+</section>
+
+<section id="estudio" class="wrap section studio" aria-labelledby="estudio-title">
+  <div data-reveal><p class="label">O estúdio</p><h2 id="estudio-title">Sua primeira visita</h2></div>
+  <div data-reveal data-reveal-delay="120"><p class="studio-copy">A sessão começa com uma conversa sobre sua rotina, preferências e sensibilidades. Combinamos os produtos e a intensidade do toque antes de começar.</p>
+    <details><summary>Preciso ir sem maquiagem?</summary><p>Você pode vir como estiver. Nos cuidados faciais, a higienização faz parte da sessão.</p></details>
+    <details><summary>Posso agendar se minha pele estiver irritada?</summary><p>Se estiver com irritação ativa ou em tratamento dermatológico, confirme com seu profissional de saúde antes de marcar.</p></details>
+    <details><summary>Como funciona o cancelamento?</summary><p>Nesta amostra não há regra real. Em um site de cliente, aqui entra a política do estúdio.</p></details>
+  </div>
+</section>
+
+<section id="localizacao" class="wrap section" aria-labelledby="local-title">
+  <div class="location" data-reveal>
+    <div class="loc-copy"><p class="label">Localização</p><h2 id="local-title">Moema, São Paulo</h2><p>Terça a sábado<br>Das 9h às 19h</p><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Moema%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer" data-hover>Abrir no Google Maps <span aria-hidden="true">→</span></a></div>
+    <iframe title="Google Maps: bairro de Moema, São Paulo" src="https://www.google.com/maps?q=Moema%2C+S%C3%A3o+Paulo%2C+Brasil&amp;z=14&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><a class="brand" href="./" aria-label="Estúdio Alva, início"><small>ESTÚDIO</small>alva<span>.</span></a><p>Estúdio fictício · Amostra de portfólio criada pela køde</p></div></footer>
+
+<dialog id="confirmation" aria-labelledby="confirmation-title"><p class="label">Agendamento demonstrativo</p><h2 id="confirmation-title">Horário selecionado</h2><p id="receipt"></p><p>Nenhuma reserva foi registrada.</p><form method="dialog"><button class="btn btn-primary" autofocus>Concluir</button></form></dialog>
+
+<script>
+(function(){
+const form=document.querySelector('#booking'),treatment=form.elements.treatment,date=form.elements.date,
+  slots=document.querySelector('#slots'),summary=document.querySelector('#summary'),dialog=document.querySelector('#confirmation');
+const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const days=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'UTC'});
+const todaySP=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
+function dateAfter(day,n){const v=new Date(day+'T00:00:00Z');v.setUTCDate(v.getUTCDate()+n);return v.toISOString().slice(0,10)}
+function availableTimes(day){
+  if(!day||!date.validity.valid)return [];
+  const wd=new Date(day+'T00:00:00Z').getUTCDay();
+  if(wd===0||wd===1)return [];
+  const dur=Number(treatment.selectedOptions[0].dataset.duration);
+  return ['09:00','10:30','12:00','14:00','15:30','17:00','18:00'].filter(t=>{
+    const [h,m]=t.split(':').map(Number);
+    return h*60+m+dur<=19*60&&new Date(`${day}T${t}:00-03:00`)>Date.now();
+  });
+}
+function updateSummary(){
+  const {duration,price}=treatment.selectedOptions[0].dataset;
+  const time=new FormData(form).get('time');
+  const day=date.value&&date.validity.valid?days.format(new Date(date.value+'T00:00:00Z')):'';
+  summary.textContent=[money.format(price),`${duration} min`,day&&time?`${day}, às ${time}`:''].filter(Boolean).join(' · ');
+}
+function updateTimes(){
+  const prev=new FormData(form).get('time'),times=availableTimes(date.value);
+  slots.innerHTML=times.length?times.map(t=>`<label class="slot"><input type="radio" name="time" value="${t}" required ${prev===t?'checked':''}>${t}</label>`).join(''):'<p role="status">Sem horários nesta data. Escolha outro dia.</p>';
+  updateSummary();
+}
+date.min=todaySP.format(new Date());date.max=dateAfter(date.min,60);date.value=date.min;
+for(let o=1;!availableTimes(date.value).length&&o<=7;o++)date.value=dateAfter(date.min,o);
+updateTimes();
+form.addEventListener('change',e=>{if(e.target===treatment||e.target===date)updateTimes();else updateSummary()});
+document.querySelectorAll('[data-treatment]').forEach(l=>l.addEventListener('click',()=>{treatment.value=l.dataset.treatment;updateTimes()}));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const time=new FormData(form).get('time');
+  if(!availableTimes(date.value).includes(time)){updateTimes();if(slots.querySelector('input'))form.reportValidity();else date.focus();return}
+  document.querySelector('#receipt').textContent=`${treatment.selectedOptions[0].textContent} · ${summary.textContent}`;
+  dialog.showModal();
+});
+// destaque do menu conforme a seção visível
+const links=[...document.querySelectorAll('.menu > a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on')}}),{rootMargin:'-40% 0px -55% 0px'});
+  map.forEach((_,id)=>{const s=document.getElementById(id);if(s)io.observe(s)});
+}
+})();
+</script>
+<script>window.KODE_UX={spotlight:false}</script>
+<script src="../../js/ux-effects.js" defer></script>
+</body>
+</html>

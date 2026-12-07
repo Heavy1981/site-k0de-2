@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
+:root{--fx-accent:var(--gold);--fx-nav-bg:rgba(14,10,11,.78);
   --bg:#0c0a09; --bg2:#141110; --card:#1a1613;
   --line:rgba(255,255,255,.08); --line2:rgba(200,160,100,.35);
   --gold:#c8a064; --gold2:#e0bd85; --text:#f3ede4; --mut:#a79d90; --dim:#6f665c;
@@ -47,6 +47,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,10,9,.78);-webkit-bac
 .btn-gold{background:linear-gradient(180deg,#d6b27a,#b88d52);color:#1a1209;box-shadow:0 10px 30px -12px rgba(200,160,100,.6)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(200,160,100,.75)}
 .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.menu .dd{display:flex;align-items:center}.menu .dd>a{color:var(--mut);position:relative;padding:6px 0}.menu .dd>a:hover{color:var(--text)}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center}
 
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:0}
@@ -201,6 +202,8 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
   .menu.open{transform:none;visibility:visible}
   .menu a{padding:16px 0;border-bottom:1px solid var(--line)}
   .burger{display:flex}
+  .menu [data-dropdown-menu]{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;padding:0 0 0 12px;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .menu [data-dropdown-menu] a{font-size:.74rem}
   .nav>.btn{display:none}
   .hero-grid{grid-template-columns:1fr;padding:300px 0 48px;min-height:0}
   .hero-bg{inset:0 0 auto 0;height:380px;background-position:78% 25%}
@@ -232,7 +235,7 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
 
 <div class="demo-bar">Site de amostra criado pela køde. Marca e dados fictícios. <a href="/">Quero um site assim</a></div>
 
-<header>
+<header data-sticky>
   <div class="wrap nav">
     <a href="#inicio" class="brand" aria-label="Barbearia Cobre e Navalha">
       <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -245,12 +248,13 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
     </a>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#inicio">Início</a>
+      <div data-dropdown class="dd"><a href="#agendar" data-dropdown-toggle>Serviços</a><div data-dropdown-menu><a href="#agendar">Corte de cabelo</a><a href="#agendar">Barba</a><a href="#agendar">Corte + Barba</a><a href="#agendar">Sobrancelha</a></div></div>
       <a href="#agendar">Agendar</a>
       <a href="#barbeiros">Barbeiros</a>
       <a href="#galeria">Galeria</a>
       <a href="#local">Local</a>
     </nav>
-    <a href="#agendar" class="btn btn-ghost">Agendar
+    <a href="#agendar" class="btn btn-ghost" data-hover>Agendar
       <svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
     </a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
@@ -268,7 +272,7 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
       <h1>Seu estilo,<br><em>nossa paixão.</em></h1>
       <p class="lead">Corte, barba e cuidado de verdade, com hora marcada. Escolha o serviço, o barbeiro e o melhor horário em menos de um minuto.</p>
       <div class="hero-cta">
-        <a href="#agendar" class="btn btn-gold">Agendar agora
+        <a href="#agendar" class="btn btn-gold" data-magnetic data-hover>Agendar agora
           <svg class="ico" style="width:18px;height:18px;stroke:#1a1209" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
         </a>
         <a href="#local" class="btn btn-ghost">Como chegar</a>
@@ -330,7 +334,7 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
           <div class="total"><span>Total</span><b id="sTot">R$ 0,00</b></div>
           <div class="field"><label for="nm">Seu nome</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?"></div>
           <div class="field"><label for="ph">WhatsApp</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
-          <button class="btn btn-gold" id="go" disabled>Confirmar agendamento</button>
+          <button class="btn btn-gold" id="go" data-hover disabled>Confirmar agendamento</button>
           <div class="safe"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seus dados estão seguros conosco.</div>
         </div>
       </div>
@@ -356,10 +360,10 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
   <div class="wrap">
     <div class="head reveal"><h2>O que fazemos de melhor</h2></div>
     <div class="gal reveal">
-      <figure class="tile"><img src="degrade.jpg" alt="Corte degradê na máquina" loading="lazy" width="800" height="800"><figcaption>Degradê</figcaption></figure>
-      <figure class="tile"><img src="barba.jpg" alt="Barba na navalha" loading="lazy" width="800" height="800"><figcaption>Barba</figcaption></figure>
-      <figure class="tile"><img src="classico.jpg" alt="Corte clássico com tesoura e pente" loading="lazy" width="800" height="800"><figcaption>Clássico</figcaption></figure>
-      <figure class="tile"><img src="sobrancelha.jpg" alt="Acabamento de sobrancelha" loading="lazy" width="800" height="800"><figcaption>Sobrancelha</figcaption></figure>
+      <figure class="tile" data-glow><img src="degrade.jpg" alt="Corte degradê na máquina" loading="lazy" width="800" height="800"><figcaption>Degradê</figcaption></figure>
+      <figure class="tile" data-glow><img src="barba.jpg" alt="Barba na navalha" loading="lazy" width="800" height="800"><figcaption>Barba</figcaption></figure>
+      <figure class="tile" data-glow><img src="classico.jpg" alt="Corte clássico com tesoura e pente" loading="lazy" width="800" height="800"><figcaption>Clássico</figcaption></figure>
+      <figure class="tile" data-glow><img src="sobrancelha.jpg" alt="Acabamento de sobrancelha" loading="lazy" width="800" height="800"><figcaption>Sobrancelha</figcaption></figure>
     </div>
   </div>
 </section>
@@ -373,9 +377,9 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
         <div class="tag"><b>Cobre &amp; Navalha</b><br><span style="color:var(--mut)">Avenida Paulista, 1000, Bela Vista</span></div>
       </div>
       <div class="info">
-        <div class="irow"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Endereço</b><span>Avenida Paulista, 1000, Bela Vista<br>São Paulo, SP, 01310-100</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Paulista+1000+S%C3%A3o+Paulo" target="_blank" rel="noopener" style="color:var(--gold2);font-size:.84rem;font-weight:700;display:inline-block;margin-top:8px">Abrir no Google Maps &rarr;</a></div></div>
-        <div class="irow"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horário de funcionamento</b><span>Segunda a sexta: 09h às 20h</span><span>Sábado: 09h às 18h</span><span class="closed">Domingo: fechado</span></div></div>
-        <div class="irow"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>Contato</b><span>(11) 99999-9999</span><span>contato@cobrenavalha.com.br</span></div></div>
+        <div class="irow" data-glow><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Endereço</b><span>Avenida Paulista, 1000, Bela Vista<br>São Paulo, SP, 01310-100</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Paulista+1000+S%C3%A3o+Paulo" target="_blank" rel="noopener" style="color:var(--gold2);font-size:.84rem;font-weight:700;display:inline-block;margin-top:8px">Abrir no Google Maps &rarr;</a></div></div>
+        <div class="irow" data-glow><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horário de funcionamento</b><span>Segunda a sexta: 09h às 20h</span><span>Sábado: 09h às 18h</span><span class="closed">Domingo: fechado</span></div></div>
+        <div class="irow" data-glow><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>Contato</b><span>(11) 99999-9999</span><span>contato@cobrenavalha.com.br</span></div></div>
       </div>
     </div>
   </div>
@@ -451,7 +455,7 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
   }
   function renderTeam(){
     $('team').innerHTML=BARBERS.map(function(b){
-      return '<article class="card"><div class="av">'+initials(b.n)+'</div><div class="rate">'+star+' '+b.r+'</div><h3>'+b.n+'</h3><p>'+b.bio+'</p><div class="tags">'+b.esp.map(function(e){return '<span>'+e+'</span>'}).join('')+'</div></article>';
+      return '<article class="card" data-tilt data-glow><div class="av">'+initials(b.n)+'</div><div class="rate">'+star+' '+b.r+'</div><h3>'+b.n+'</h3><p>'+b.bio+'</p><div class="tags">'+b.esp.map(function(e){return '<span>'+e+'</span>'}).join('')+'</div></article>';
     }).join('');
   }
 
@@ -552,7 +556,7 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-    var links={};menu.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var links={};menu.querySelectorAll(':scope > a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
     var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===x.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
     Object.keys(links).forEach(function(k){var s=document.getElementById(k);if(s)so.observe(s)});
   }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
@@ -560,5 +564,6 @@ footer p{color:var(--mut);font-size:.88rem;max-width:280px;margin-top:16px}
   renderSvc();renderBrb();renderTeam();renderCal();renderSlots();renderSum();
 })();
 </script>
+<script src="../../js/ux-effects.js" defer></script>
 </body>
 </html>

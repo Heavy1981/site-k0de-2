@@ -30,6 +30,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "amostras/**/*.webp",
+      "use": "@vercel/static"
+    },
+    {
       "src": "blog/**/*.html",
       "use": "@vercel/static"
     },
@@ -99,12 +103,19 @@
       "dest": "/blog/admin/index.html"
     },
     {
-      "src": "/amostras/barbearia/(.*.jpg)",
-      "dest": "/amostras/barbearia/$1"
+      "src": "/amostras/([a-z-]+)",
+      "status": 308,
+      "headers": {
+        "Location": "/amostras/$1/"
+      }
     },
     {
-      "src": "/amostras/barbearia/?",
-      "dest": "/amostras/barbearia/index.html"
+      "src": "/amostras/([a-z-]+)/(.*\\.(?:jpg|webp))",
+      "dest": "/amostras/$1/$2"
+    },
+    {
+      "src": "/amostras/([a-z-]+)/?",
+      "dest": "/amostras/$1/index.html"
     },
     {
       "src": "/blog",
