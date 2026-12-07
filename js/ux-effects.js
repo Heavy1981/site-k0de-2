@@ -47,6 +47,24 @@
     '.fx-spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;',
     'background:radial-gradient(circle,color-mix(in srgb,var(--fx-accent) 16%,transparent),transparent 65%);mix-blend-mode:screen}',
     '.fx-spot.on{opacity:1}',
+    // estilos de iluminação: window.KODE_UX = { spotlightStyle: 'glow' | 'lantern' | 'aurora' | 'ember' | 'grid' }
+    // lantern: escurece a página ao redor, só o ponto do mouse fica claro
+    '.fx-sp-lantern .fx-spot{inset:0;width:100vw;height:100vh;margin:0;border-radius:0;mix-blend-mode:normal;transform:none!important;',
+    'background:radial-gradient(circle 320px at var(--sx,50%) var(--sy,50%),transparent 0,transparent 38%,rgba(8,5,3,.36) 100%)}',
+    // aurora: duas manchas de cor que giram devagar e seguem o mouse com atraso (usa --fx-accent2)
+    '.fx-sp-aurora .fx-spot{width:560px;height:560px;margin:-280px 0 0 -280px;background:none;mix-blend-mode:multiply;filter:blur(26px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}',
+    '.fx-sp-aurora .fx-spot::before{content:"";position:absolute;inset:0;border-radius:50%;',
+    'background:radial-gradient(circle at 34% 40%,color-mix(in srgb,var(--fx-accent) 52%,transparent),transparent 56%),radial-gradient(circle at 66% 62%,color-mix(in srgb,var(--fx-accent2,var(--fx-accent)) 56%,transparent),transparent 56%);animation:fx-spin 11s linear infinite}',
+    '@keyframes fx-spin{to{transform:rotate(360deg)}}',
+    // ember: brasa quente que pulsa como fogo
+    '.fx-sp-ember .fx-spot{width:460px;height:460px;margin:-230px 0 0 -230px;',
+    'background:radial-gradient(circle,rgba(255,170,60,.42),rgba(255,95,15,.16) 46%,transparent 70%);animation:fx-flick 2.6s ease-in-out infinite}',
+    '@keyframes fx-flick{0%,100%{filter:brightness(.85) blur(1px)}30%{filter:brightness(1.3) blur(3px)}60%{filter:brightness(.95) blur(2px)}}',
+    // grid: malha fixa de linhas finas que só aparece perto do mouse (estilo planta técnica)
+    '.fx-sp-grid .fx-spot{width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:0;mix-blend-mode:normal;',
+    'background-image:linear-gradient(color-mix(in srgb,var(--fx-accent) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--fx-accent) 45%,transparent) 1px,transparent 1px);',
+    'background-size:36px 36px;background-position:calc(300px - var(--sx,0px)) calc(300px - var(--sy,0px));',
+    '-webkit-mask-image:radial-gradient(circle,#000 0,transparent 66%);mask-image:radial-gradient(circle,#000 0,transparent 66%)}',
     // 5 sticky nav
     '[data-sticky]{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}',
     '[data-sticky] .nav,[data-sticky] .nav-inner{transition:height .3s,padding .3s}',
@@ -190,10 +208,17 @@
 
     /* 2 — spotlight global + glow nas bordas */
     var spot = null;
-    if (cfg.spotlight) { spot = document.createElement('div'); spot.className = 'fx-spot'; document.body.appendChild(spot); }
+    if (cfg.spotlight) {
+      spot = document.createElement('div'); spot.className = 'fx-spot'; document.body.appendChild(spot);
+      root.classList.add('fx-sp-' + (cfg.spotlightStyle || 'glow'));
+    }
     var glows = $$('[data-glow]');
     document.addEventListener('mousemove', function (e) {
-      if (spot) { spot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; spot.classList.add('on'); }
+      if (spot) {
+        spot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+        spot.style.setProperty('--sx', e.clientX + 'px'); spot.style.setProperty('--sy', e.clientY + 'px');
+        spot.classList.add('on');
+      }
       glows.forEach(function (g) {
         var r = g.getBoundingClientRect();
         g.style.setProperty('--mx', (e.clientX - r.left) + 'px');

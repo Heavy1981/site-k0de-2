@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111215">
+<meta name="robots" content="noindex">
+<meta name="description" content="Amostra de site criada pela køde: oficina automotiva fictícia com agenda de serviços, catálogo de peças com orçamento simulado e localização na Vila Leopoldina, São Paulo.">
+<title>Ponto Motor | Oficina &amp; Peças</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ed303b' d='M16 6h32l13 26-13 26H16L3 32z'/%3E%3Cpath d='M21 15h17l10 17-10 17H21l-9-17z' fill='%2317191d'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111215;--panel:#1b1d22;--line:#383b43;--paper:#f4f2f2;--red:#ff555f;--accent:#d52534;--muted:#c3c2c7;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--sans:"DM Sans",system-ui,sans-serif;
+  --fx-accent:var(--red);--fx-nav-bg:rgba(17,18,21,.88)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--bg);color:var(--paper);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+input,button,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg{display:block}
+:focus-visible{outline:2px solid #ffa4aa;outline-offset:4px}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{z-index:300;position:fixed;top:8px;left:8px;padding:10px 14px;background:#fff;color:#111}
+.wrap{width:min(1260px,calc(100% - 86px));margin-inline:auto}
+
+.demo-bar{background:#000;border-bottom:1px solid #2b2d33;font-size:.78rem;color:var(--muted);text-align:center;padding:8px 16px}
+.demo-bar a{color:var(--red);text-decoration:underline;text-underline-offset:3px;margin-left:6px;font-weight:600}
+
+.site-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid #2e3036}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:9px;font:800 29px/.86 var(--display);white-space:nowrap}
+.brand svg{flex:none;width:44px;height:44px}
+.red,.eyebrow{color:var(--red)}
+.brand small{display:block;font:700 8px/1.2 var(--sans);letter-spacing:.24em;margin-top:7px}
+nav{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--muted)}
+nav a{transition:color .2s}
+nav a:hover{color:var(--red)}
+nav .dd{display:flex;align-items:center}
+[data-dropdown-menu]{border-color:#454851!important}
+[data-dropdown-menu] a{color:var(--paper)}
+[data-dropdown-menu] a:hover{background:#2c2e35!important;color:var(--red)}
+
+.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:46px;padding:9px 18px;border:1px solid transparent;font-size:14px;line-height:1.25;font-weight:700;border-radius:4px;transition:background .2s,border-color .2s}
+.primary{background:var(--accent);color:#fff}
+.primary:hover{background:#b31f2e}
+.outline{border-color:#74747b;background:#14161cb0;color:var(--paper)}
+.outline:hover{background:#31343a}
+
+.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:700;text-transform:uppercase;margin-bottom:12px}
+h1,h2,h3{font-family:var(--display);line-height:.94;text-transform:uppercase}
+h1{font-size:clamp(74px,11vw,148px);font-weight:800}
+h1 em{color:var(--red)}
+h2{font-size:clamp(50px,6vw,79px);font-weight:800}
+h3{font-size:clamp(29px,3vw,40px)}
+
+.hero{position:relative;overflow:hidden;background:#0d0e11;isolation:isolate}
+.hero-image{position:absolute;inset:0 0 0 auto;width:68%;height:100%;object-fit:cover;object-position:72% center;z-index:-3}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0d0e11 4%,#0d0e11 25%,#0d0e11cc 43%,#0d0e1100 71%)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 48%;width:24%;background:linear-gradient(160deg,#f32e40,#9a1325);clip-path:polygon(0 0,8% 0,77% 57%,27% 100%,19% 100%,69% 57%);opacity:.92}
+.hero-copy{padding-block:84px 92px}
+.intro{font-size:17px;max-width:350px;margin:22px 0 24px;color:#e1dce0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.strip-band{background:#191b20;border-block:1px solid var(--line)}
+.strip{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.strip span{font-size:13px;font-weight:600}
+.strip b{color:var(--red);margin-right:6px}
+
+.section{padding-top:80px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.section-head>p{max-width:340px;color:var(--muted)}
+.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.service,.part{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start}
+.service{padding:20px;border-top:2px solid var(--accent);min-height:250px;transition:box-shadow .3s}
+.service:hover,.part:hover{box-shadow:0 28px 44px -30px rgba(213,37,52,.55)}
+.service-code,.part-code{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.service h3{margin-bottom:10px}
+.service p,.part p{color:var(--muted)}
+.service .time{margin-top:auto;padding-top:14px;font-size:12px;color:#8f9098}
+.service a.go{font-size:13px;font-weight:700;color:#ff9198;margin-top:6px;min-height:34px;display:inline-flex;align-items:center}
+.service a.go:hover{text-decoration:underline}
+
+.catalog-band{margin-top:80px;background:#0d0e11;padding-bottom:64px;border-block:1px solid #2e3036}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.filters button,.slot{border:1px solid #656670;background:#1a1c21;padding:8px 14px;min-height:42px;font-size:13px;font-weight:600;border-radius:4px;transition:background .2s,color .2s,transform .15s}
+.filters button:hover,.slot:hover{border-color:#ffa4aa}
+.filters button:active,.slot:active{transform:scale(.96)}
+.filters [aria-pressed=true],.slot:has(input:checked){background:#ffe0e2;color:#3c0d10;border-color:#ffe0e2}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.part{overflow:hidden}
+.part .ph{width:100%;overflow:hidden;background:#0a0a0b}
+.part img{display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.part:hover img{transform:scale(1.05)}
+.part-body{padding:18px;display:flex;flex-direction:column;align-items:flex-start;flex:1;width:100%}
+.part h3{margin-bottom:8px}
+.part .button{margin-top:auto}
+.part p{margin-bottom:16px}
+
+.booking-layout,.location{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px}
+.booking-copy p:not(.eyebrow){color:var(--muted);margin-top:14px}
+.form{padding:clamp(16px,3vw,30px);border:1px solid var(--line);background:var(--panel);min-width:0}
+.form label,.form legend{font-weight:700;font-size:14px}
+.form input:not([type=radio]),.form select{display:block;margin:5px 0 14px;min-width:0;width:100%;min-height:46px;border:1px solid #72747e;padding:8px 10px;border-radius:4px;background:#121419;color:var(--paper)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+fieldset{border:0;min-width:0}
+legend{margin-bottom:7px;padding:0}
+.slots{display:flex;flex-wrap:wrap;gap:7px}
+.slot{position:relative;min-width:64px;text-align:center;cursor:pointer}
+.slot input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.slot:focus-within{outline:2px solid #ffa4aa;outline-offset:2px}
+.slots p{color:var(--muted)}
+.form-end{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.form-end p{color:var(--muted);font-size:13px}
+
+.location{gap:0}
+.location-copy{padding:clamp(22px,5vw,56px);background:var(--panel);border:1px solid var(--line)}
+.location-copy p:not(.eyebrow){color:var(--muted);margin:14px 0 22px}
+.location iframe{display:block;width:100%;height:100%;min-height:320px;border:0;background:#282b31;filter:invert(.92) hue-rotate(180deg) saturate(.5) brightness(.95) contrast(.95)}
+.footer{margin-top:72px;padding-block:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer p{color:var(--muted);font-size:13px}
+
+dialog{margin:auto;width:min(480px,calc(100% - 30px));max-height:calc(100% - 30px);color:var(--paper);background:var(--panel);padding:24px;border:1px solid var(--line)}
+dialog[open]{animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog::backdrop{background:#000b}
+dialog h2{font-size:48px;overflow-wrap:anywhere;margin-bottom:10px}
+dialog p{color:var(--muted);margin-bottom:10px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-form{border:0;padding:0;background:none}
+.icon-button{width:42px;height:42px;background:#24262e;border:1px solid var(--line);font-size:26px;line-height:1;border-radius:4px}
+#part-name{color:var(--paper);font-weight:700;margin:10px 0 14px}
+
+@media(max-width:1040px){.wrap{width:calc(100% - 52px)}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 30px)}
+  .nav{height:auto;flex-wrap:wrap;gap:6px 10px;padding-block:10px}
+  nav{order:3;width:100%;justify-content:space-between;gap:12px}
+  .brand{font-size:25px}.brand svg{width:38px;height:38px}
+  .nav>.button{min-height:42px;padding:8px 14px}
+  .hero-image{width:100%;object-position:65% center}
+  .hero::before{background:linear-gradient(90deg,#0d0e11f0,#0d0e1170 76%)}
+  .hero::after{opacity:.37;left:61%}
+  .hero-copy{padding-block:52px 56px}
+  .intro{max-width:280px;font-size:15px}
+  .strip{padding-block:10px;gap:6px 12px}
+  .section{padding-top:52px}
+  .section-head{align-items:flex-start;flex-direction:column;gap:8px}
+  .catalog-band{margin-top:52px;padding-bottom:40px}
+  .booking-layout,.location{grid-template-columns:minmax(0,1fr)}
+  .footer{margin-top:40px}
+}
+@media(max-width:460px){.service-grid,.parts,.fields,.form-end{display:grid;grid-template-columns:minmax(0,1fr)}.location h2{font-size:clamp(40px,11vw,54px);overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.part img{transition:none}dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca" viewBox="0 0 64 64"><path fill="#ed303b" d="M16 6h32l13 26-13 26H16L3 32z"/><path d="M21 15h17l10 17-10 17H21l-9-17z" fill="#17191d"/><path d="m28 39 14-14a9 9 0 0 1-11 11L23 44l-5-5 8-8a9 9 0 0 1 11-11l-6 6 1 4 4 1" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 43h7m-5-5h7" stroke="#fff8f0" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+<a class="skip" href="#servicos">Ir para os serviços</a>
+<div class="demo-bar">Site de amostra criado pela køde. Marca e dados fictícios. <a href="/">Quero um site assim</a></div>
+
+<header class="site-header" data-sticky><div class="wrap nav">
+  <a class="brand" href="./" aria-label="Ponto Motor, início"><svg aria-hidden="true"><use href="#marca"/></svg><span>PONTO<span class="red">MOTOR</span><small>OFICINA &amp; PEÇAS</small></span></a>
+  <nav aria-label="Navegação">
+    <div data-dropdown class="dd"><a href="#servicos" data-dropdown-toggle>Serviços</a><div data-dropdown-menu><a href="#agenda" data-service="oleo">Óleo e filtros</a><a href="#agenda" data-service="revisao">Revisão periódica</a><a href="#agenda" data-service="freios">Freios e suspensão</a><a href="#agenda" data-service="diagnostico">Diagnóstico eletrônico</a></div></div>
+    <a href="#pecas">Peças</a>
+    <a href="#localizacao">Localização</a>
+  </nav>
+  <a href="#agenda" class="button primary" data-magnetic data-hover>Agendar <span aria-hidden="true">→</span></a>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-image" src="hero.webp" alt="Mecânico de luvas pretas trocando o óleo de um carro com o capô aberto, em uma oficina" width="1536" height="1024" fetchpriority="high">
+  <div class="wrap hero-copy"><p class="eyebrow">Oficina automotiva · Vila Leopoldina</p><h1 id="hero-title">Seu carro<br><em>em dia.</em></h1>
+  <p class="intro">Troca de óleo, diagnóstico e revisão com orçamento explicado antes do serviço.</p>
+  <div class="actions"><a class="button primary" href="#agenda" data-service="oleo" data-magnetic data-hover>Agendar troca de óleo</a><a class="button outline" href="#pecas" data-hover>Consultar peças <span aria-hidden="true">→</span></a></div></div>
+</section>
+<div class="strip-band"><div class="wrap strip"><span><b>01</b> Avaliação do veículo</span><span><b>02</b> Orçamento explicado</span><span><b>03</b> Serviço após aprovação</span></div></div>
+
+<section id="servicos" class="wrap section" aria-labelledby="services-title">
+  <div class="section-head" data-reveal><div><p class="eyebrow">Na oficina</p><h2 id="services-title">Serviços</h2></div><p>Selecione um serviço para escolher o dia e o horário.</p></div>
+  <div class="service-grid">
+    <article class="service" data-tilt="4" data-glow data-reveal><span class="service-code">Lubrificação</span><h3>Óleo e filtros</h3><p>Troca de óleo e filtro conforme a especificação do motor.</p><span class="time">Cerca de 45 min</span><a class="go" href="#agenda" data-service="oleo">Agendar troca de óleo →</a></article>
+    <article class="service" data-tilt="4" data-glow data-reveal data-reveal-delay="90"><span class="service-code">Prevenção</span><h3>Revisão periódica</h3><p>Inspeção de fluidos, correias, bateria, pneus e itens de segurança.</p><span class="time">Cerca de 90 min</span><a class="go" href="#agenda" data-service="revisao">Agendar revisão →</a></article>
+    <article class="service" data-tilt="4" data-glow data-reveal data-reveal-delay="180"><span class="service-code">Segurança</span><h3>Freios e suspensão</h3><p>Avaliação de ruídos, folgas, discos, pastilhas e amortecedores.</p><span class="time">Cerca de 60 min</span><a class="go" href="#agenda" data-service="freios">Agendar avaliação →</a></article>
+    <article class="service" data-tilt="4" data-glow data-reveal data-reveal-delay="270"><span class="service-code">Elétrica</span><h3>Diagnóstico eletrônico</h3><p>Leitura de falhas e análise de luzes de alerta no painel.</p><span class="time">Cerca de 60 min</span><a class="go" href="#agenda" data-service="diagnostico">Agendar diagnóstico →</a></article>
+  </div>
+</section>
+
+<section id="pecas" class="catalog-band section" aria-labelledby="catalog-title"><div class="wrap">
+  <div class="section-head" data-reveal><div><p class="eyebrow">Autopeças</p><h2 id="catalog-title">Catálogo de peças</h2></div><p>Selecione uma peça para simular a solicitação de orçamento. A compatibilidade depende do veículo.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar peças"><button data-filter="todos" aria-pressed="true">Todas</button><button data-filter="freios" aria-pressed="false">Freios</button><button data-filter="motor" aria-pressed="false">Motor e filtros</button><button data-filter="suspensao" aria-pressed="false">Suspensão e pneus</button><button data-filter="eletrica" aria-pressed="false">Elétrica</button></div>
+  <div class="parts" id="parts"></div><noscript><p>Ative o JavaScript para consultar o catálogo e experimentar o orçamento.</p></noscript>
+</div></section>
+
+<section id="agenda" class="wrap section booking-layout" aria-labelledby="agenda-title">
+  <div class="booking-copy" data-reveal><p class="eyebrow">Atendimento na oficina</p><h2 id="agenda-title">Agende sua visita</h2><p>Segunda a sexta, das 8h às 18h.<br>Sábado, das 8h às 13h.</p><p>Selecione o serviço e informe o modelo e o ano do carro para simular a visita.</p></div>
+  <form id="booking" class="form" data-reveal data-reveal-delay="120">
+    <div class="fields"><label>Serviço<select id="service" required>
+      <option value="oleo" data-duration="45">Troca de óleo e filtro</option><option value="revisao" data-duration="90">Revisão periódica</option><option value="freios" data-duration="60">Freios e suspensão</option><option value="diagnostico" data-duration="60">Diagnóstico eletrônico</option></select></label>
+      <label>Data da visita<input id="date" type="date" required></label></div>
+    <label>Modelo e ano do carro<input id="vehicle" type="text" required maxlength="70" placeholder="Ex.: Onix 2021"></label>
+    <fieldset><legend>Horários disponíveis</legend><div id="slots" class="slots"></div></fieldset>
+    <div class="form-end"><p id="booking-summary" aria-live="polite"></p><button type="submit" class="button primary" data-magnetic data-hover>Confirmar visita simulada</button></div>
+  </form>
+</section>
+
+<section id="localizacao" class="wrap section" aria-labelledby="local-title">
+  <div class="location" data-reveal>
+    <div class="location-copy"><p class="eyebrow">Localização</p><h2 id="local-title">Vila Leopoldina</h2><p>São Paulo, SP<br>O mapa mostra o bairro da oficina fictícia.</p><a class="button outline" href="https://www.google.com/maps/search/?api=1&amp;query=Vila+Leopoldina+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer" data-hover>Abrir no Google Maps <span aria-hidden="true">→</span></a></div>
+    <iframe title="Google Maps: Vila Leopoldina, São Paulo" src="https://www.google.com/maps?q=Vila+Leopoldina%2C+S%C3%A3o+Paulo&amp;z=14&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+</section>
+</main>
+
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Ponto Motor, início"><svg aria-hidden="true" style="width:36px;height:36px"><use href="#marca"/></svg><span>PONTO<span class="red">MOTOR</span></span></a><p>Marca fictícia · Amostra de portfólio criada pela køde</p></footer>
+
+<dialog id="quote" aria-labelledby="quote-title"><div class="modal-head"><h2 id="quote-title">Orçamento</h2><button class="icon-button" type="button" data-close="quote" aria-label="Fechar orçamento">×</button></div>
+<form id="quote-form" class="form modal-form"><p id="part-name"></p><label>Modelo e ano do carro<input id="quote-vehicle" type="text" maxlength="70" required placeholder="Ex.: Onix 2021"></label><button type="submit" class="button primary">Simular solicitação</button></form></dialog>
+<dialog id="receipt" aria-labelledby="receipt-title"><p class="eyebrow">Demonstração</p><h2 id="receipt-title"></h2><p id="receipt-text"></p><p>Nenhuma solicitação foi enviada.</p><form method="dialog"><button class="button primary" autofocus>Concluir</button></form></dialog>
+<p id="status" class="sr" role="status"></p>
+
+<script>
+(function(){
+const parts=[
+ {id:'discos',category:'freios',name:'Discos de freio',alt:'Disco de freio furado e ranhurado com pinça vermelha',description:'Discos ventilados. Medidas e aplicação conforme o veículo.'},
+ {id:'filtro',category:'motor',name:'Filtro de ar',alt:'Filtro de ar esportivo com elemento vermelho',description:'Elemento filtrante para a admissão do motor.'},
+ {id:'amortecedor',category:'suspensao',name:'Amortecedor',alt:'Amortecedor com mola helicoidal preta e anéis vermelhos',description:'Consulte a aplicação por eixo e versão do veículo.'},
+ {id:'bateria',category:'eletrica',name:'Bateria automotiva',alt:'Bateria automotiva preta com terminais prata e vermelho',description:'Opções de capacidade e dimensões conforme o carro.'},
+ {id:'pneus',category:'suspensao',name:'Pneus',alt:'Dois pneus empilhados com banda de rodagem esportiva',description:'Consulte medidas, índice de carga e opções por aro.'},
+ {id:'oleo',category:'motor',name:'Kit óleo e filtro',alt:'Galão de óleo de motor cinza e filtro de óleo preto',description:'Óleo e filtro conforme a especificação do fabricante.'}
+];
+const categories={freios:'Freios',motor:'Motor e filtros',suspensao:'Suspensão e pneus',eletrica:'Elétrica'};
+const $=s=>document.querySelector(s);
+const partList=$('#parts'),filters=$('#filters'),quote=$('#quote'),quoteVehicle=$('#quote-vehicle'),receipt=$('#receipt'),status=$('#status'),
+  booking=$('#booking'),service=$('#service'),date=$('#date'),vehicle=$('#vehicle'),slots=$('#slots');
+const saoPaulo=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
+const dayLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'UTC'});
+let quotedPart,returnFocus;
+
+// todos os cards nascem uma vez; o filtro só mostra/esconde (mantém os efeitos de UX ligados)
+partList.innerHTML=parts.map(p=>`
+  <article class="part" data-cat="${p.category}" data-tilt="4" data-glow data-reveal>
+    <div class="ph"><img src="${p.id}.webp" width="502" height="502" alt="${p.alt}" loading="lazy"></div>
+    <div class="part-body"><span class="part-code">${categories[p.category]}</span><h3>${p.name}</h3><p>${p.description}</p>
+    <button class="button outline" data-part="${p.id}" aria-label="Solicitar orçamento de ${p.name}">Solicitar orçamento <span aria-hidden="true">→</span></button></div>
+  </article>`).join('');
+
+function showReceipt(title,message,trigger){
+  $('#receipt-title').textContent=title;$('#receipt-text').textContent=message;returnFocus=trigger;receipt.showModal();
+}
+function watchVehicle(i){i.addEventListener('input',()=>i.setCustomValidity(''))}
+function readVehicle(i){
+  const v=i.value.trim();
+  if(!v){i.setCustomValidity('Informe o modelo e o ano do carro.');i.reportValidity()}
+  return v;
+}
+watchVehicle(quoteVehicle);watchVehicle(vehicle);
+receipt.addEventListener('close',()=>returnFocus&&returnFocus.focus({preventScroll:true}));
+
+filters.addEventListener('click',e=>{
+  const sel=e.target.closest('[data-filter]');if(!sel)return;
+  filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===sel)));
+  let n=0;
+  partList.querySelectorAll('.part').forEach(c=>{const show=sel.dataset.filter==='todos'||c.dataset.cat===sel.dataset.filter;c.hidden=!show;if(show)n++});
+  status.textContent=`${n} peças exibidas.`;
+});
+partList.addEventListener('click',e=>{
+  const t=e.target.closest('[data-part]');if(!t)return;
+  quotedPart=parts.find(p=>p.id===t.dataset.part);
+  $('#part-name').textContent=quotedPart.name;quote.showModal();quoteVehicle.focus();
+});
+$('[data-close="quote"]').addEventListener('click',()=>quote.close());
+$('#quote-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const car=readVehicle(quoteVehicle);if(!car)return;
+  const trigger=partList.querySelector(`[data-part="${quotedPart.id}"]`);
+  quote.close();showReceipt('Orçamento simulado',`${quotedPart.name} · ${car}.`,trigger);
+});
+
+function dayAfter(day,n){const r=new Date(day+'T00:00:00Z');r.setUTCDate(r.getUTCDate()+n);return r.toISOString().slice(0,10)}
+function availableTimes(){
+  if(!date.value||!date.validity.valid)return [];
+  const wd=new Date(date.value+'T00:00:00Z').getUTCDay();
+  if(wd===0)return [];
+  const dur=Number(service.selectedOptions[0].dataset.duration),closes=wd===6?13:18;
+  return [8,9,10,11,13,14,15,16,17].filter(h=>h*60+dur<=closes*60).map(h=>String(h).padStart(2,'0')+':00').filter(t=>new Date(`${date.value}T${t}:00-03:00`)>Date.now());
+}
+function updateSummary(){
+  const time=new FormData(booking).get('time'),dur=service.selectedOptions[0].dataset.duration;
+  const sel=time?` · ${dayLabel.format(new Date(date.value+'T00:00:00Z'))}, às ${time}`:'';
+  $('#booking-summary').textContent=`${dur} min${sel}`;
+}
+function updateTimes(){
+  const cur=new FormData(booking).get('time'),times=availableTimes();
+  slots.innerHTML=times.length?times.map(t=>`<label class="slot"><input name="time" type="radio" value="${t}" required ${t===cur?'checked':''}>${t}</label>`).join(''):'<p role="status">Sem horários nesta data. Escolha outro dia.</p>';
+  updateSummary();
+}
+date.min=saoPaulo.format(new Date());date.max=dayAfter(date.min,60);date.value=date.min;
+for(let o=1;!availableTimes().length&&o<=7;o++)date.value=dayAfter(date.min,o);
+updateTimes();
+booking.addEventListener('change',e=>{
+  if(e.target===date||e.target===service)updateTimes();else if(e.target.name==='time')updateSummary();
+});
+document.querySelectorAll('[data-service]').forEach(l=>l.addEventListener('click',()=>{service.value=l.dataset.service;updateTimes()}));
+booking.addEventListener('submit',e=>{
+  e.preventDefault();
+  const car=readVehicle(vehicle);if(!car)return;
+  const time=new FormData(booking).get('time');
+  if(!availableTimes().includes(time)){updateTimes();if(slots.querySelector('input'))booking.reportValidity();else date.focus();return}
+  showReceipt('Visita simulada',`${service.selectedOptions[0].textContent} · ${car} · ${dayLabel.format(new Date(date.value+'T00:00:00Z'))}, às ${time}.`,e.submitter);
+});
+})();
+</script>
+<script>window.KODE_UX={cursorStyle:'cross',spotlightStyle:'grid'}</script>
+<script src="../../js/ux-effects.js" defer></script>
+</body>
+</html>
