@@ -345,5 +345,5 @@ export const automations = [
 ]
 
 // Contact
-export const WHATSAPP_URL = 'https://wa.me/5511945920335?text=Olá%2C%20quero%20conhecer%20os%20pacotes%20da%20K0DE%21'
+export const WHATSAPP_URL = 'https://wa.me/5511922263423?text=Olá%2C%20quero%20conhecer%20os%20pacotes%20da%20K0DE%21'
 export const EMAIL = 'contato@k0de.com.br'
